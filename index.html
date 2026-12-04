@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuentas Fácil · JMB</title>
+<meta name="description" content="Cuentas Fácil by JMB: las cuentas de tu casa y de tu comunidad de vecinos, claras y gratis.">
+<meta name="theme-color" content="#0B2545">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cuentas Fácil">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230B2545%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-weight%3D%22800%22%20font-size%3D%2222%22%20fill%3D%22%23fff%22%3EJMB%3C/text%3E%3Crect%20x%3D%2216%22%20y%3D%2245%22%20width%3D%2232%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%23E3A72F%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro, tranquilo y de confianza, como una libreta de cuentas bien llevada.
+IDEA: el libro de caja: cifras grandes arriba, renglones limpios debajo.
+PICTURE: la propia herramienta; el saldo del mes en grande sobre banda azul JMB.
+COLOUR and TYPE: marca JMB, azul marino #0B2545 + oro #E3A72F sobre blanco; Inter.
+LAYOUT: cabecera con selector Mi casa / Mi comunidad, pestañas, una columna en móvil. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6fa,#0a1322);--card:light-dark(#ffffff,#111d31);--ink:light-dark(#0f1b2d,#e8eef7);
+--mute:light-dark(#5b6b80,#9aabc2);--line:light-dark(#e2e8f0,#22324c);--navy:#0B2545;--navy2:#13315C;
+--gold:#E3A72F;--goldsoft:light-dark(#fbf1dc,#3a2e14);--ok:light-dark(#0f8a5f,#3fcf98);--bad:light-dark(#c0362c,#ff7b6e);
+--warn:light-dark(#a86a00,#f3b84a);--chip:light-dark(#eef3f9,#18263d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+.wide{min-width:520px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 0;position:sticky;top:0;z-index:20}
+.top{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand b{font-size:19px;font-weight:800;letter-spacing:-.3px}.brand b span{color:var(--gold)}
+.brand small{display:block;font-size:11px;color:#b8c7dc;font-weight:500}
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:none;color:#cfdaea;padding:8px 14px;border-radius:9px;font-weight:600;cursor:pointer;min-height:40px}
+.seg button.on{background:#fff;color:var(--navy)}
+.tabs{display:flex;gap:2px;max-width:1100px;margin:10px auto 0;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:none;color:#b8c7dc;padding:10px 14px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;min-height:44px}
+.tabs button.on{color:#fff;border-color:var(--gold)}
+main{max-width:1100px;margin:0 auto;padding:18px max(4vw,14px) 40px}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:20px;padding:20px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.hero .k{font-size:13px;color:#b8c7dc}.hero .v{font-size:clamp(24px,5vw,34px);font-weight:800;letter-spacing:-.5px;white-space:nowrap}
+.hero .big .v{font-size:clamp(30px,7vw,46px);color:var(--gold)}.hero .d{font-size:13px;color:#d6e0ee}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.card h2{font-size:17px;margin:0 0 10px;font-weight:700}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{font-size:13px;color:var(--mute);font-weight:600;display:block;margin-bottom:4px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px;background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);color:var(--navy)}.btn.ghost{background:var(--chip);color:var(--ink)}
+.btn.red{background:var(--bad);color:#fff}.btn.sm{min-height:34px;padding:6px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.tg{display:flex;background:var(--chip);border-radius:10px;padding:3px}.tg button{flex:1;border:0;background:none;padding:8px 6px;font-size:14px;white-space:nowrap;border-radius:8px;font-weight:600;cursor:pointer;min-height:38px}
+.tg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line)}
+.list li:last-child{border:0}.list .t{flex:1}.list .t small{display:block;color:var(--mute);font-size:13px}
+.amt{font-weight:700;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.bar{height:10px;background:var(--chip);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--navy2);border-radius:6px}.bar i.over{background:var(--bad)}.bar i.near{background:var(--warn)}
+:root[data-theme=dark] .bar i,.bar i{background:light-dark(var(--navy2),#5d8fd6)}
+.bar i.over{background:var(--bad)}.bar i.near{background:var(--warn)}
+.cols{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:10px}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;font-size:12px;color:var(--mute)}
+.cols span.c{width:100%;max-width:46px;background:light-dark(#c9d6e8,#2b456b);border-radius:6px 6px 2px 2px}
+.cols div.cur span.c{background:var(--gold)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap}
+.p-ok{background:light-dark(#dcf5ea,#123a2b);color:var(--ok)}.p-pen{background:var(--goldsoft);color:var(--warn)}.p-bad{background:light-dark(#fbe3e1,#43201d);color:var(--bad)}
+.alert{background:var(--goldsoft);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+.alert.bad{background:light-dark(#fbe3e1,#43201d)}
+.muted{color:var(--mute);font-size:14px}.empty{color:var(--mute);text-align:center;padding:18px 6px}
+.mes{display:flex;align-items:center;gap:6px}.mes b{min-width:150px;text-align:center;text-transform:capitalize}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+footer{max-width:1100px;margin:0 auto;padding:10px max(4vw,14px) calc(30px + env(safe-area-inset-bottom));font-size:12px;color:var(--mute);text-align:center}
+footer button{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:12px;padding:4px}
+dialog{border:0;border-radius:18px;max-width:640px;width:calc(100% - 24px);padding:0;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,15,30,.55)}dialog .in{padding:20px;max-height:80vh;overflow:auto}dialog h3{margin-top:0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+a{color:light-dark(#1d4677,#9cc0f0)}
+.ro{background:var(--chip);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+@media(max-width:600px){.brand small{display:none}.seg{width:100%}.seg button{flex:1}.hero{grid-template-columns:1fr 1fr}.hero .big{grid-column:1/-1}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<body>
+<header>
+<div class="top">
+<div class="brand">
+<svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><text x="32" y="38" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="22" fill="#0B2545">JMB</text><rect x="16" y="45" width="32" height="4" rx="2" fill="#E3A72F"/></svg>
+<div><b>Cuentas <span>Fácil</span></b><small>by JMB · las cuentas de tu casa y tu comunidad</small></div>
+</div>
+<div class="seg" id="seg" role="tablist" aria-label="Espacio" hidden>
+<button id="m-casa" class="on">Mi casa</button>
+<button id="m-com">Mi comunidad</button>
+</div>
+</div>
+<nav class="tabs" id="tabs"></nav>
+</header>
+<main id="app"><p class="empty">Cargando…</p></main>
+<footer>© 2026 JMB · Juan Manuel Bautista González · NIF 15516789T ·
+<button data-legal="aviso">Aviso legal</button>·<button data-legal="priv">Privacidad</button>·<button data-legal="cookies">Cookies</button></footer>
+<dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+{
+/* ======== CONFIGURACIÓN (Supabase › Project Settings › API) ======== */
+const SUPA_URL='https://fyhgwtdwmpqomesyvvyh.supabase.co';
+const SUPA_KEY='sb_publishable_fQhmUZn3cVd-sh51wFn7cA__JnJtsog';
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtE=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',useGrouping:'always'});
+const eur=n=>fmtE.format(Math.round((+n||0)*100)/100);
+const r2=n=>Math.round((+n||0)*100)/100;
+const pad=n=>String(n).padStart(2,'0');
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const mesAct=()=>hoy().slice(0,7);
+const fdate=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const mesTxt=m=>MESES[+m.slice(5,7)-1]+' '+m.slice(0,4);
+const mesCorto=m=>MESES[+m.slice(5,7)-1].slice(0,3);
+const addMes=(m,k)=>{let y=+m.slice(0,4),mo=+m.slice(5,7)-1+k;y+=Math.floor(mo/12);mo=((mo%12)+12)%12;return y+'-'+pad(mo+1)};
+const difMes=(a,b)=>(+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5,7)-+a.slice(5,7));
+const num=t=>{let s=String(t??'').trim().replace(/\s|€/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=Number(s);return Number.isFinite(n)?r2(n):NaN};
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)};
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const BASE=location.origin+location.pathname;
+const CATS_DEF=[['Nómina','i'],['Otros ingresos','i'],['Luz','g'],['Agua','g'],['Gas','g'],['Hipoteca / alquiler','g'],['Comunidad','g'],['Seguros','g'],['Alimentación','g'],['Colegio','g'],['Coche','g'],['Telefonía e internet','g'],['Salud','g'],['Ocio','g'],['Ropa','g'],['Otros gastos','g']];
+const GASTOS_COM=['Limpieza','Ascensor','Luz zonas comunes','Agua','Seguro','Administración','Reparaciones','Jardinería','Otros'];
+const GUESS=[[/endesa|iberdrola|naturgy|luz|electric|holaluz/i,'Luz'],[/agua|aguas|emasagra|canal/i,'Agua'],[/gas|butano/i,'Gas'],[/hipoteca|prestamo|préstamo|alquiler/i,'Hipoteca / alquiler'],[/mercadona|carrefour|lidl|\bdia\b|aldi|eroski|alcampo|supermerc|consum|covir[aá]n/i,'Alimentación'],[/seguro|mapfre|axa|mutua|allianz|l[ií]nea directa/i,'Seguros'],[/movistar|vodafone|orange|digi|masmovil|yoigo|jazztel|pepephone|\bo2\b/i,'Telefonía e internet'],[/gasolin|cepsa|galp|\bbp\b|shell|itv|taller|parking/i,'Coche'],[/colegio|guarder|escuela|libros/i,'Colegio'],[/farmacia|medic|cl[ií]nica|dentista/i,'Salud'],[/n[oó]mina|salario/i,'Nómina'],[/comunidad/i,'Comunidad']];
+const ROLES={admin:'Presidente / administrador',tesorero:'Tesorero',vecino:'Vecino'};
+/* ---------- estado ---------- */
+const S={sb:null,uid:null,email:'',perfil:null,auth:'login',cfg:null,movs:[],casaOk:false,
+coms:[],comId:ls.get('cf_com')||'',items:[],miembros:[],perfiles:{},comOk:false,
+mode:ls.get('cf_mode')||'casa',tab:{casa:'resumen',com:'resumen'},mes:mesAct(),
+tipo:'g',editMov:null,openQ:new Set(),filtroRec:'todos',q:'',codigoUrl:new URLSearchParams(location.search).get('c')||''};
+const TABS={casa:[['resumen','Resumen'],['movs','Movimientos'],['presu','Presupuesto'],['ajustes','Ajustes y cuenta']],
+com:[['resumen','Resumen'],['recibos','Recibos'],['gastos','Gastos y fondo'],['tablon','Tablón'],['ajustes','Vecinos e informes']]};
+/* ---------- derivados casa ---------- */
+const cats=()=>S.cfg?.cats||CATS_DEF.map(([n,t])=>({n,t,p:0}));
+const ctas=()=>S.cfg?.ctas||['Banco','Efectivo','Tarjeta'];
+const movMes=m=>S.movs.filter(x=>x.f?.slice(0,7)===m);
+const tot=(arr,t)=>r2(arr.filter(x=>x.t===t).reduce((a,x)=>a+(+x.imp||0),0));
+const gastoCat=m=>{const o={};for(const x of movMes(m))if(x.t==='g')o[x.cat]=r2((o[x.cat]||0)+x.imp);return o};
+const saldoCta=c=>{const ini=+(S.cfg?.saldoIni?.[c]||0);return r2(ini+S.movs.filter(x=>x.cta===c).reduce((a,x)=>a+(x.t==='i'?x.imp:-x.imp),0))};
+/* ---------- derivados comunidad ---------- */
+const miCom=()=>S.coms.find(c=>c.com_id===S.comId);
+const C=()=>miCom()?.comunidades||{};
+const rol=()=>miCom()?.rol||'';
+const canEdit=()=>rol()==='admin'||rol()==='tesorero';
+const isAdmin=()=>rol()==='admin';
+const viv=()=>C().viv||[];
+const its=k=>S.items.filter(x=>x.k===k);
+const diasMoroso=()=>+(C().dias_moroso??30);
+const estadoRec=r=>{if(r.pagado)return'pagado';const lim=new Date(r.venc+'T00:00:00');lim.setDate(lim.getDate()+diasMoroso());return new Date()>lim?'moroso':'pendiente'};
+const PILL={pagado:'<span class="pill p-ok">Pagado</span>',pendiente:'<span class="pill p-pen">Pendiente</span>',moroso:'<span class="pill p-bad">Moroso</span>'};
+const vivNom=id=>viv().find(v=>v.id===id)?.nom||'—';
+const deudaViv=id=>r2(its('recibo').filter(r=>r.viv===id&&!r.pagado).reduce((a,r)=>a+r.imp,0));
+const cobrado=()=>r2(its('recibo').filter(r=>r.pagado).reduce((a,r)=>a+r.imp,0));
+const gastado=()=>r2(its('gasto').reduce((a,g)=>a+g.imp,0));
+const fondo=()=>r2(its('fondo').reduce((a,g)=>a+g.imp,0));
+const cuotaDe=r=>S.items.find(x=>x.k==='cuota'&&x.id===r.cuota)||{};
+/* ---------- acceso a datos ---------- */
+const ERR=m=>{m=String(m||'');
+if(/invalid login/i.test(m))return'Email o contraseña incorrectos.';
+if(/not confirmed/i.test(m))return'Aún no has confirmado tu email. Revisa tu correo.';
+if(/already registered|already exists/i.test(m))return'Ya existe una cuenta con ese email.';
+if(/rate limit|too many/i.test(m))return'Demasiados intentos. Espera unos minutos.';
+if(/password/i.test(m))return'La contraseña debe tener al menos 8 caracteres.';
+if(/C[oó]digo no v[aá]lido/i.test(m))return'Código no válido.';
+if(/otro administrador/i.test(m))return'Antes de salir, nombra a otro administrador.';
+if(/fetch|network/i.test(m))return'Sin conexión. Inténtalo de nuevo.';
+return'Ha ocurrido un error. Inténtalo de nuevo.'};
+const chk=({error})=>{if(error){toast(ERR(error.message));return false}return true};
+async function fetchAll(build){let out=[],from=0;for(;;){const{data,error}=await build().range(from,from+999);if(error){toast(ERR(error.message));break}out=out.concat(data);if(data.length<1000)break;from+=1000}return out}
+const toMov=m=>({id:m.id,f:m.f,t:m.t,imp:+m.imp,cat:m.cat,cta:m.cta,desc:m.descr,rec:m.rec,adj:m.adj||''});
+const fromMov=(m,id)=>({user_id:S.uid,id,f:m.f,t:m.t,imp:m.imp,cat:m.cat,cta:m.cta,descr:m.desc||'',rec:m.rec||null,adj:m.adj||null});
+/* ---------- adjuntos (tickets, facturas, documentos) ---------- */
+const BUCKET='adjuntos';
+async function prepFile(f){
+if(f.type.startsWith('image/')&&f.type!=='image/heic'){
+try{const bmp=await createImageBitmap(f);const sc=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(blob)return{blob,ext:'jpg',type:'image/jpeg'}}catch{}
+}
+if(f.size>10485760){toast('El archivo supera 10 MB');return null}
+const ext=f.type==='application/pdf'?'pdf':(f.name.split('.').pop()||'bin').toLowerCase().slice(0,5);
+return{blob:f,ext,type:f.type||'application/octet-stream'};
+}
+async function subir(input,carpeta,id){
+const f=input?.files?.[0];if(!f)return'';
+const p=await prepFile(f);if(!p)return null;
+const path=carpeta+'/'+id+'.'+p.ext;
+const{error}=await S.sb.storage.from(BUCKET).upload(path,p.blob,{contentType:p.type,upsert:true});
+if(error){toast('No se pudo subir el archivo');return null}
+return path;
+}
+async function verAdj(path){
+const w=window.open('','_blank');
+const{data,error}=await S.sb.storage.from(BUCKET).createSignedUrl(path,600);
+if(error||!data){w&&w.close();toast('No se pudo abrir el archivo');return}
+if(w)w.location=data.signedUrl;else location.href=data.signedUrl;
+}
+const borrarAdj=async paths=>{paths=paths.filter(Boolean);if(paths.length)await S.sb.storage.from(BUCKET).remove(paths)};
+const adjBtn=path=>path?`<button class="btn sm ghost" data-ver="${esc(path)}" aria-label="Ver adjunto" title="Ver adjunto">📎</button>`:'';
+const adjInput=(id,txt)=>`<div style="margin-top:10px"><label for="${id}">${txt}</label><input type="file" id="${id}" accept="image/*,application/pdf"></div>`;
+async function loadCasa(){
+const [{data:cfg},movs]=await Promise.all([S.sb.from('casa_cfg').select('data').maybeSingle(),fetchAll(()=>S.sb.from('movs').select('*').order('f'))]);
+S.cfg=cfg?.data&&cfg.data.consent?cfg.data:null;S.movs=movs.map(toMov);S.casaOk=true;
+}
+async function saveCfg(patch){
+const next={...(S.cfg||{cats:CATS_DEF.map(([n,t])=>({n,t,p:0})),ctas:['Banco','Efectivo','Tarjeta'],rec:[],saldoIni:{}}),...patch};
+if(!chk(await S.sb.from('casa_cfg').upsert({user_id:S.uid,data:next})))return false;S.cfg=next;return true;
+}
+async function addMov(m,id){id=id||'m'+nid();
+if(!chk(await S.sb.from('movs').upsert(fromMov(m,id))))return false;
+const i=S.movs.findIndex(x=>x.id===id);const v={...m,id};if(i>=0)S.movs[i]=v;else S.movs.push(v);return true}
+async function addMovs(list){
+for(let i=0;i<list.length;i+=500){const ch=list.slice(i,i+500).map(m=>({...m,id:'m'+nid()+i}));
+if(!chk(await S.sb.from('movs').upsert(ch.map(m=>fromMov(m,m.id)))))return i;S.movs.push(...ch)}
+return list.length}
+async function genRecurrentes(){
+if(!S.cfg)return;const rec=(S.cfg.rec||[]).map(r=>({...r}));let cambio=false;const cur=mesAct();
+for(const r of rec){let m=r.done?addMes(r.done,1):r.start;
+while(m<=cur){if(difMes(r.start,m)%r.freq===0){const f=m+'-'+pad(Math.min(+r.dia||1,28));
+if(f>hoy())break;await addMov({f,t:r.t,imp:r.imp,cat:r.cat,cta:r.cta,desc:r.desc,rec:r.id},'mr'+r.id+'_'+m.replace('-',''))}
+r.done=m;cambio=true;m=addMes(m,1)}}
+if(cambio)await saveCfg({rec});
+}
+async function loadComs(){
+const{data,error}=await S.sb.from('com_miembros').select('com_id,rol,viv_id,comunidades(*)').eq('user_id',S.uid);
+if(error){toast(ERR(error.message));return}
+S.coms=(data||[]).filter(x=>x.comunidades).sort((a,b)=>a.comunidades.nombre.localeCompare(b.comunidades.nombre));
+if(!S.coms.some(c=>c.com_id===S.comId))S.comId=S.coms[0]?.com_id||'';
+ls.set('cf_com',S.comId);await loadCom();
+}
+async function loadCom(){
+S.items=[];S.miembros=[];
+if(S.comId){
+const [items,{data:mm}]=await Promise.all([fetchAll(()=>S.sb.from('com_items').select('id,k,data').eq('com_id',S.comId)),S.sb.from('com_miembros').select('user_id,rol,viv_id').eq('com_id',S.comId)]);
+S.items=items.map(x=>({...x.data,id:x.id,k:x.k}));S.miembros=mm||[];
+const ids=S.miembros.map(m=>m.user_id);
+if(ids.length){const{data:ps}=await S.sb.from('perfiles').select('id,nombre,email').in('id',ids);S.perfiles={};(ps||[]).forEach(p=>S.perfiles[p.id]=p)}
+}
+S.comOk=true;
+}
+async function comSet(id,data){const{k,id:_,...rest}=data;
+if(!chk(await S.sb.from('com_items').upsert({com_id:S.comId,id,k,data:rest})))return false;
+const i=S.items.findIndex(x=>x.id===id);const v={...data,id};if(i>=0)S.items[i]=v;else S.items.push(v);return true}
+async function comDel(ids){if(!chk(await S.sb.from('com_items').delete().eq('com_id',S.comId).in('id',ids)))return false;S.items=S.items.filter(x=>!ids.includes(x.id));return true}
+async function comSaveCfg(patch){if(!chk(await S.sb.from('comunidades').update(patch).eq('id',S.comId)))return false;Object.assign(miCom().comunidades,patch);return true}
+/* ---------- render ---------- */
+function render(){
+const logged=!!S.uid&&S.auth!=='nueva';
+$('#seg').hidden=!logged;
+$('#m-casa').classList.toggle('on',S.mode==='casa');$('#m-com').classList.toggle('on',S.mode==='com');
+$('#tabs').innerHTML=logged?TABS[S.mode].map(([k,t])=>`<button data-tab="${k}" class="${S.tab[S.mode]===k?'on':''}">${t}</button>`).join(''):'';
+const a=$('#app');
+if(!S.sb){a.innerHTML='<div class="card"><h2>No se puede conectar</h2><p class="muted">Revisa tu conexión a internet y recarga la página.</p></div>';return}
+if(!logged){a.innerHTML=authView();return}
+a.innerHTML=S.mode==='casa'?casaView():comView();
+}
+/* ===== ACCESO ===== */
+function authView(){
+const v=S.auth;
+const intro=`<div style="max-width:440px;margin:0 auto">`;
+if(v==='nueva')return intro+`<div class="card"><h2>Nueva contraseña</h2><form id="fNueva"><label for="p1">Nueva contraseña</label><input id="p1" type="password" minlength="8" required autocomplete="new-password">
+<label for="p2" style="margin-top:10px">Repetir contraseña</label><input id="p2" type="password" minlength="8" required autocomplete="new-password"><p><button class="btn gold" style="width:100%">Guardar contraseña</button></p></form></div></div>`;
+if(v==='recuperar')return intro+`<div class="card"><h2>Recuperar contraseña</h2><p class="muted">Te enviaremos un enlace para crear una nueva.</p><form id="fRec"><label for="rE">Email</label><input id="rE" type="email" required autocomplete="email"><p><button class="btn gold" style="width:100%">Enviar enlace</button></p></form>
+<p style="text-align:center"><button class="btn ghost sm" data-auth="login">Volver</button></p></div></div>`;
+if(v==='registro')return intro+`<div class="card"><h2>Crear cuenta gratis</h2><form id="fReg">
+<label for="gN">Nombre</label><input id="gN" required maxlength="60" autocomplete="name">
+<label for="gE" style="margin-top:10px">Email</label><input id="gE" type="email" required autocomplete="email">
+<label for="gP" style="margin-top:10px">Contraseña (mínimo 8 caracteres)</label><input id="gP" type="password" minlength="8" required autocomplete="new-password">
+<label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-weight:500;margin-top:12px"><input type="checkbox" id="gOk" required style="width:22px;min-height:22px;margin-top:2px"><span>Acepto el <a href="#" data-legal="aviso">aviso legal</a> y la <a href="#" data-legal="priv">política de privacidad</a>.</span></label>
+<p><button class="btn gold" style="width:100%">Crear cuenta</button></p></form>
+<p style="text-align:center" class="muted">¿Ya tienes cuenta? <button class="btn ghost sm" data-auth="login">Inicia sesión</button></p></div></div>`;
+return intro+`<section class="hero" style="grid-template-columns:1fr"><div class="big"><div class="k">Bienvenido</div><div class="v" style="font-size:clamp(26px,6vw,36px)">Tus cuentas, claras.</div><div class="d">La casa, privada y solo tuya. La comunidad, compartida con tus vecinos.</div></div></section>
+<div class="card"><h2>Iniciar sesión</h2>${S.codigoUrl?`<div class="alert">Te han invitado a una comunidad. Entra o crea tu cuenta para unirte.</div>`:''}<form id="fLogin">
+<label for="lE">Email</label><input id="lE" type="email" required autocomplete="email">
+<label for="lP" style="margin-top:10px">Contraseña</label><input id="lP" type="password" required autocomplete="current-password">
+<p><button class="btn gold" style="width:100%">Entrar</button></p></form>
+<div class="row" style="justify-content:space-between"><button class="btn ghost sm" data-auth="recuperar">¿Olvidaste la contraseña?</button><button class="btn sm" data-auth="registro">Crear cuenta</button></div></div></div>`;
+}
+/* ===== MI CASA ===== */
+function casaView(){
+if(!S.casaOk)return'<p class="empty">Cargando tus cuentas…</p>';
+if(!S.cfg)return`<div class="card"><h2>Hola, ${esc(S.perfil?.nombre||'')}</h2><p>Lleva las cuentas de tu casa en un minuto al día. Tus datos solo los ves tú.</p><p><button class="btn gold" id="empezar">Empezar</button></p></div>`;
+return({resumen:casaResumen,movs:casaMovs,presu:casaPresu,ajustes:casaAjustes}[S.tab.casa])();
+}
+const mesNav=()=>`<div class="mes"><button class="btn sm ghost" data-mes="-1" aria-label="Mes anterior">‹</button><b>${mesTxt(S.mes)}</b><button class="btn sm ghost" data-mes="1" aria-label="Mes siguiente">›</button></div>`;
+function casaResumen(){
+const mm=movMes(S.mes),ing=tot(mm,'i'),gas=tot(mm,'g'),prev=tot(movMes(addMes(S.mes,-1)),'g');
+const saldoT=r2(ctas().reduce((a,c)=>a+saldoCta(c),0));const comp=prev?Math.round((gas-prev)/prev*100):null;
+const gc=gastoCat(S.mes);const cs=cats().filter(c=>c.t==='g');const maxC=Math.max(1,...Object.values(gc));
+const alertas=cs.filter(c=>c.p>0&&(gc[c.n]||0)>c.p);const avisos=cs.filter(c=>c.p>0&&(gc[c.n]||0)>c.p*.8&&(gc[c.n]||0)<=c.p);
+const serie=[...Array(6)].map((_,i)=>addMes(S.mes,i-5)).map(m=>({m,v:tot(movMes(m),'g')}));const maxS=Math.max(1,...serie.map(s=>s.v));
+const filas=Object.entries(gc).sort((a,b)=>b[1]-a[1]).map(([n,v])=>{const c=cs.find(x=>x.n===n);const p=c?.p||0;const cl=p&&v>p?'over':p&&v>p*.8?'near':'';
+return`<li><div class="t">${esc(n)}${p?`<small>Presupuesto ${eur(p)}</small>`:''}<div class="bar"><i class="${cl}" style="width:${Math.min(100,v/(p||maxC)*100)}%"></i></div></div><div class="amt">${eur(v)}</div></li>`}).join('');
+return`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h1 style="margin:0;font-size:24px">Mi casa</h1>${mesNav()}</div>
+<section class="hero">
+<div class="big"><div class="k">Ahorro del mes</div><div class="v">${eur(ing-gas)}</div><div class="d">${comp===null?'Sin datos del mes anterior':`Gasto ${comp>0?'+':''}${comp}% frente a ${mesTxt(addMes(S.mes,-1))}`}</div></div>
+<div><div class="k">Ingresos</div><div class="v">${eur(ing)}</div></div>
+<div><div class="k">Gastos</div><div class="v">${eur(gas)}</div></div>
+<div><div class="k">Saldo total</div><div class="v">${eur(saldoT)}</div><div class="d">${ctas().map(c=>esc(c)+' '+eur(saldoCta(c))).join(' · ')}</div></div>
+</section>
+${alertas.map(c=>`<div class="alert bad">Has superado el presupuesto de <b>${esc(c.n)}</b>: ${eur(gc[c.n])} de ${eur(c.p)}.</div>`).join('')}
+${avisos.map(c=>`<div class="alert">Llevas más del 80 % del presupuesto de <b>${esc(c.n)}</b>: ${eur(gc[c.n])} de ${eur(c.p)}.</div>`).join('')}
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+<div class="card"><h2>Gasto por categoría</h2>${filas?`<ul class="list">${filas}</ul>`:'<p class="empty">Aún no hay gastos este mes.</p>'}</div>
+<div class="card"><h2>Últimos 6 meses</h2><div class="cols">${serie.map(s=>`<div class="${s.m===S.mes?'cur':''}"><b style="color:var(--ink);font-size:11px">${s.v?Math.round(s.v)+' €':''}</b><span class="c" style="height:${Math.max(2,s.v/maxS*100)}%"></span>${mesCorto(s.m)}</div>`).join('')}</div>
+<p class="muted" style="margin-bottom:0">Gasto mensual; en dorado, el mes que estás viendo.</p></div></div>
+<p style="margin-top:14px"><button class="btn gold" data-go="movs">+ Añadir movimiento</button></p>`;
+}
+function movForm(){
+const e=S.editMov;const t=e?e.t:S.tipo;const cs=cats().filter(c=>c.t===t);
+return`<div class="card"><h2>${e?'Editar movimiento':'Nuevo movimiento'}</h2>
+<div class="tg" style="margin-bottom:10px"><button data-tipo="g" class="${t==='g'?'on':''}">Gasto</button><button data-tipo="i" class="${t==='i'?'on':''}">Ingreso</button></div>
+<form id="fMov"><div class="grid">
+<div><label for="mImp">Importe (€)</label><input id="mImp" inputmode="decimal" placeholder="0,00" required value="${e?String(e.imp).replace('.',','):''}"></div>
+<div><label for="mF">Fecha</label><input id="mF" type="date" required value="${e?e.f:hoy()}"></div>
+<div><label for="mCat">Categoría</label><select id="mCat">${cs.map(c=>`<option ${e&&e.cat===c.n?'selected':''}>${esc(c.n)}</option>`).join('')}</select></div>
+<div><label for="mCta">Cuenta</label><select id="mCta">${ctas().map(c=>`<option ${e&&e.cta===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+</div>
+<div style="margin-top:10px"><label for="mD">Descripción</label><input id="mD" maxlength="120" placeholder="Ej.: recibo de la luz" value="${esc(e?.desc||'')}"></div>
+${adjInput('mAdj',e?.adj?'Cambiar foto del ticket o factura':'Foto del ticket o factura (opcional)')}${e?.adj?`<p class="muted" style="margin:6px 0 0">Ya tiene un adjunto ${adjBtn(e.adj)}</p>`:''}
+${e?'':`<div style="margin-top:10px"><label for="mRep">Repetir automáticamente</label><select id="mRep"><option value="0">No</option><option value="1">Cada mes</option><option value="3">Cada trimestre</option><option value="12">Cada año</option></select></div>`}
+<div class="row" style="margin-top:12px"><button class="btn gold" type="submit">${e?'Guardar cambios':'Añadir'}</button>${e?'<button class="btn ghost" type="button" id="cancelEd">Cancelar</button>':''}</div></form></div>`;
+}
+function casaMovs(){
+const q=S.q.toLowerCase();
+const mm=movMes(S.mes).filter(x=>!q||(x.desc||'').toLowerCase().includes(q)||(x.cat||'').toLowerCase().includes(q)).sort((a,b)=>b.f.localeCompare(a.f));
+return`${movForm()}
+<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Movimientos</h2>${mesNav()}</div>
+<input id="buscar" placeholder="Buscar…" value="${esc(S.q)}" style="margin:10px 0">
+${mm.length?`<ul class="list">${mm.map(x=>`<li><div class="t">${esc(x.desc||x.cat)}<small>${fdate(x.f)} · ${esc(x.cat)} · ${esc(x.cta)}${x.rec?' · se repite':''}</small></div><div class="amt ${x.t==='i'?'pos':'neg'}">${x.t==='i'?'+':'−'}${eur(x.imp)}</div>${adjBtn(x.adj)}<button class="btn sm ghost" data-edit="${esc(x.id)}" aria-label="Editar">✎</button><button class="btn sm ghost" data-del="${esc(x.id)}" aria-label="Borrar">✕</button></li>`).join('')}</ul>`:'<p class="empty">No hay movimientos en este mes.</p>'}
+</div>
+<div class="card"><h2>Importar del banco</h2><p class="muted">Descarga de tu banco los movimientos en CSV (o guarda el Excel como CSV) con columnas <b>Fecha</b>, <b>Concepto</b> e <b>Importe</b> (negativo = gasto). Se clasifican solos por concepto.</p>
+<div class="row"><input type="file" id="csv" accept=".csv,text/csv" class="grow"><select id="csvCta" style="width:auto">${ctas().map(c=>`<option>${esc(c)}</option>`).join('')}</select></div><div id="csvPrev"></div></div>`;
+}
+function casaPresu(){
+const gc=gastoCat(S.mes);
+return`<div class="row" style="justify-content:space-between;margin-bottom:6px"><h1 style="margin:0;font-size:24px">Presupuesto mensual</h1>${mesNav()}</div>
+<p class="muted">Pon un límite a cada categoría. Te avisamos al llegar al 80 % y al superarlo.</p>
+<div class="card"><ul class="list">${cats().map((c,i)=>c.t!=='g'?'':(()=>{const v=gc[c.n]||0,p=c.p||0;const cl=p&&v>p?'over':p&&v>p*.8?'near':'';
+return`<li><div class="t">${esc(c.n)}<small>${eur(v)} gastado${p?` · ${v>p?'superado en '+eur(v-p):'quedan '+eur(p-v)}`:''}</small>${p?`<div class="bar"><i class="${cl}" style="width:${Math.min(100,v/p*100)}%"></i></div>`:''}</div><input aria-label="Presupuesto ${esc(c.n)}" data-presu="${i}" inputmode="decimal" style="width:110px;text-align:right" placeholder="Sin límite" value="${p?String(p).replace('.',','):''}"></li>`})()).join('')}</ul></div>`;
+}
+function casaAjustes(){
+const rec=S.cfg.rec||[];const F={1:'mensual',3:'trimestral',12:'anual'};
+return`<div class="card"><h2>Mi cuenta</h2><form id="fPerfil" class="row"><div class="grow"><label for="pN">Nombre</label><input id="pN" maxlength="60" value="${esc(S.perfil?.nombre||'')}"></div><div style="align-self:end"><button class="btn">Guardar</button></div></form>
+<p class="muted">Email: ${esc(S.email)}</p><button class="btn ghost" id="salir">Cerrar sesión</button></div>
+<div class="card"><h2>Cuentas y saldo inicial</h2><p class="muted">El saldo inicial es el dinero que había en cada cuenta antes de empezar a apuntar.</p>
+<ul class="list">${ctas().map((c,i)=>`<li><div class="t">${esc(c)}<small>Saldo actual ${eur(saldoCta(c))}</small></div><input data-ini="${esc(c)}" inputmode="decimal" style="width:120px;text-align:right" placeholder="0,00" value="${S.cfg.saldoIni?.[c]?String(S.cfg.saldoIni[c]).replace('.',','):''}"><button class="btn sm ghost" data-delcta="${i}" aria-label="Quitar cuenta">✕</button></li>`).join('')}</ul>
+<form id="fCta" class="row" style="margin-top:8px"><input id="nCta" class="grow" placeholder="Nueva cuenta (p. ej. Cuenta ahorro)" maxlength="40"><button class="btn">Añadir</button></form></div>
+<div class="card"><h2>Categorías</h2><ul class="list">${cats().map((c,i)=>`<li><div class="t">${esc(c.n)}<small>${c.t==='g'?'Gasto':'Ingreso'}</small></div><button class="btn sm ghost" data-delcat="${i}" aria-label="Quitar">✕</button></li>`).join('')}</ul>
+<form id="fCat" class="row" style="margin-top:8px"><input id="nCat" class="grow" placeholder="Nueva categoría" maxlength="40"><select id="tCat" style="width:auto"><option value="g">Gasto</option><option value="i">Ingreso</option></select><button class="btn">Añadir</button></form></div>
+<div class="card"><h2>Recurrentes</h2>${rec.length?`<ul class="list">${rec.map((r,i)=>`<li><div class="t">${esc(r.desc||r.cat)}<small>${F[r.freq]} · día ${r.dia} · ${esc(r.cat)}</small></div><div class="amt ${r.t==='i'?'pos':'neg'}">${eur(r.imp)}</div><button class="btn sm ghost" data-delrec="${i}" aria-label="Quitar">✕</button></li>`).join('')}</ul>`:'<p class="muted">Ninguno. Al añadir un movimiento elige «Repetir automáticamente» y se apuntará solo cada periodo.</p>'}</div>
+<div class="card"><h2>Mis datos (RGPD)</h2><p class="muted">Aceptaste el aviso legal y la privacidad al crear tu cuenta${S.perfil?.consent?' ('+fdate(S.perfil.consent)+')':''}.</p>
+<div class="row"><button class="btn ghost" id="expCasa">Descargar movimientos (Excel)</button><button class="btn ghost" id="expJson">Descargar todos mis datos</button><button class="btn red" id="borrarCuenta">Borrar mi cuenta</button></div><div id="borrarZona"></div></div>`;
+}
+/* ===== MI COMUNIDAD ===== */
+function comSelector(){
+return`<div class="row" style="margin-bottom:12px">${S.coms.length>1?`<select id="selCom" class="grow" aria-label="Comunidad">${S.coms.map(c=>`<option value="${c.com_id}" ${c.com_id===S.comId?'selected':''}>${esc(c.comunidades.nombre)}</option>`).join('')}</select>`:'<span class="grow"></span>'}
+<button class="btn sm ghost" data-tab="nueva">+ Unirme o crear otra</button></div>`;
+}
+function comAlta(){
+return`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+<div class="card"><h2>Unirme a mi comunidad</h2><p class="muted">Pide el código de 6 letras al presidente o administrador.</p><form id="fUnir" class="row"><input id="uC" class="grow" required maxlength="6" placeholder="Código" style="text-transform:uppercase;letter-spacing:2px" value="${esc(S.codigoUrl)}"><button class="btn gold">Unirme</button></form></div>
+<div class="card"><h2>Dar de alta una comunidad</h2><form id="fAlta"><div class="grid">
+<div><label for="cN">Nombre</label><input id="cN" required placeholder="C.P. Edificio Las Flores"></div><div><label for="cCif">CIF</label><input id="cCif" placeholder="H18000000"></div></div>
+<div style="margin-top:10px"><label for="cDir">Dirección</label><input id="cDir" placeholder="Calle, número, municipio"></div>
+<div class="grid" style="margin-top:10px"><div><label for="cNv">Nº de viviendas y locales</label><input id="cNv" type="number" min="1" max="300" value="8"></div>
+<div><label for="cMet">Reparto de cuotas</label><select id="cMet"><option value="coef">Según coeficiente</option><option value="igual">A partes iguales</option></select></div></div>
+<p><button class="btn">Crear comunidad</button></p></form><p class="muted">Serás su presidente/administrador. Las viviendas se crean con coeficientes iguales; luego los ajustas.</p></div></div>`;
+}
+function comView(){
+if(!S.comOk)return'<p class="empty">Cargando la comunidad…</p>';
+if(!S.coms.length||S.tab.com==='nueva')return(S.coms.length?`<p><button class="btn sm ghost" data-tab="resumen">‹ Volver</button></p>`:'')+comAlta();
+const ro=canEdit()?'':'<div class="ro">Eres vecino: puedes consultar las cuentas, tus recibos y el tablón. Solo el presidente y el tesorero pueden modificarlos.</div>';
+return comSelector()+ro+({resumen:comResumen,recibos:comRecibos,gastos:comGastos,tablon:comTablon,ajustes:comAjustes}[S.tab.com]||comResumen)();
+}
+function comResumen(){
+const recs=its('recibo');const pend=recs.filter(r=>!r.pagado);const mor=pend.filter(r=>estadoRec(r)==='moroso');
+const caja=r2(cobrado()-gastado());const mv=viv().find(v=>v.id===miCom().viv_id);
+const misR=mv?recs.filter(r=>r.viv===mv.id).sort((a,b)=>b.venc.localeCompare(a.venc)):[];
+return`<h1 style="margin:0 0 4px;font-size:24px">${esc(C().nombre)}</h1><p class="muted" style="margin:0 0 12px">${esc(C().dir)}${C().cif?' · CIF '+esc(C().cif):''} · ${viv().length} viviendas/locales · Tu papel: ${ROLES[rol()]}</p>
+<section class="hero">
+<div class="big"><div class="k">Saldo de la comunidad</div><div class="v">${eur(caja)}</div><div class="d">Cobrado ${eur(cobrado())} − gastos ${eur(gastado())}</div></div>
+<div><div class="k">Fondo de reserva</div><div class="v">${eur(fondo())}</div></div>
+<div><div class="k">Pendiente de cobro</div><div class="v">${eur(pend.reduce((a,r)=>a+r.imp,0))}</div><div class="d">${pend.length} recibos</div></div>
+<div><div class="k">Morosidad</div><div class="v">${eur(mor.reduce((a,r)=>a+r.imp,0))}</div><div class="d">${mor.length} recibos vencidos +${diasMoroso()} días</div></div>
+</section>
+<div class="card"><h2>Mi estado de cuenta</h2><label for="miViv">Mi vivienda</label><select id="miViv"><option value="">Elige tu vivienda…</option>${viv().map(v=>`<option value="${esc(v.id)}" ${v.id===miCom().viv_id?'selected':''}>${esc(v.nom)}${v.prop?' · '+esc(v.prop):''}</option>`).join('')}</select>
+${mv?`<p style="font-size:18px;margin:12px 0 4px">Debes: <b class="${deudaViv(mv.id)?'neg':'pos'}">${eur(deudaViv(mv.id))}</b> · Coeficiente ${String(mv.coef).replace('.',',')} %</p>
+${misR.length?`<ul class="list">${misR.map(r=>`<li><div class="t">${esc(cuotaDe(r).concepto||'Cuota')}<small>Vence ${fdate(r.venc)}${r.fpago?' · pagado '+fdate(r.fpago):''}</small></div>${PILL[estadoRec(r)]}<div class="amt">${eur(r.imp)}</div></li>`).join('')}</ul>`:'<p class="muted">Sin recibos todavía.</p>'}`:''}</div>
+<div class="card"><h2>Estado por vivienda</h2><div class="scroll"><table class="stack"><thead><tr><th>Vivienda</th><th>Propietario</th><th class="n">Coef. %</th><th class="n">Debe</th></tr></thead><tbody>
+${viv().map(v=>{const d=deudaViv(v.id);const m=its('recibo').some(r=>r.viv===v.id&&estadoRec(r)==='moroso');return`<tr><td>${esc(v.nom)}</td><td>${esc(v.prop||'—')}</td><td class="n">${String(v.coef).replace('.',',')}</td><td class="n ${d?'neg':''}">${eur(d)} ${m?PILL.moroso:''}</td></tr>`}).join('')}</tbody></table></div></div>`;
+}
+function reparto(total,met){
+const vs=viv();if(!vs.length)return[];const sc=vs.reduce((a,v)=>a+(+v.coef||0),0);
+const arr=vs.map(v=>({viv:v.id,imp:met==='igual'||!sc?r2(total/vs.length):r2(total*(+v.coef||0)/sc)}));
+const dif=r2(total-arr.reduce((a,x)=>a+x.imp,0));if(dif){let mx=0;arr.forEach((x,i)=>{if(x.imp>arr[mx].imp)mx=i});arr[mx].imp=r2(arr[mx].imp+dif)}
+return arr;
+}
+function comRecibos(){
+const cuotas=its('cuota').sort((a,b)=>b.f.localeCompare(a.f));const f=S.filtroRec;
+return`${canEdit()?`<div class="card"><h2>Emitir cuota o derrama</h2><form id="fCuota"><div class="grid">
+<div><label for="qC">Concepto</label><input id="qC" required value="Cuota ${mesTxt(mesAct())}"></div>
+<div><label for="qT">Tipo</label><select id="qT"><option value="ordinaria">Ordinaria</option><option value="derrama">Derrama extraordinaria</option></select></div>
+<div><label for="qI">Importe total (€)</label><input id="qI" inputmode="decimal" required placeholder="0,00"></div>
+<div><label for="qV">Vencimiento</label><input id="qV" type="date" required value="${hoy().slice(0,8)+'28'}"></div>
+<div><label for="qM">Reparto</label><select id="qM"><option value="coef" ${C().metodo!=='igual'?'selected':''}>Según coeficiente</option><option value="igual" ${C().metodo==='igual'?'selected':''}>A partes iguales</option></select></div>
+</div><div id="qPrev"></div><div class="row" style="margin-top:12px"><button class="btn ghost" type="button" id="qVer">Ver reparto</button><button class="btn gold">Emitir recibos</button></div></form></div>`:''}
+<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Recibos</h2>
+<div class="tg" style="min-width:min(100%,340px)">${['todos','pendiente','moroso','pagado'].map(k=>`<button data-frec="${k}" class="${f===k?'on':''}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div></div>
+${cuotas.length?cuotas.map(q=>{const all=its('recibo').filter(r=>r.cuota===q.id);const rs=all.filter(r=>f==='todos'||estadoRec(r)===f);if(!rs.length&&f!=='todos')return'';
+return`<details data-q="${esc(q.id)}" style="margin-top:12px" ${f!=='todos'||S.openQ.has(q.id)?'open':''}><summary style="cursor:pointer;font-weight:700">${esc(q.concepto)} <span class="muted">· ${q.tipo==='derrama'?'Derrama · ':''}${eur(q.total)} · vence ${fdate(q.venc)} · ${all.filter(r=>r.pagado).length}/${all.length} cobrados</span></summary>
+<ul class="list">${rs.sort((a,b)=>vivNom(a.viv).localeCompare(vivNom(b.viv),'es',{numeric:true})).map(r=>`<li><div class="t">${esc(vivNom(r.viv))}<small>${r.fpago?'Pagado el '+fdate(r.fpago):'Vence '+fdate(r.venc)}</small></div>${PILL[estadoRec(r)]}<div class="amt">${eur(r.imp)}</div>${canEdit()?`<button class="btn sm ${r.pagado?'ghost':''}" data-pagar="${esc(r.id)}">${r.pagado?'Deshacer':'Cobrado'}</button>`:''}</li>`).join('')}</ul>
+${canEdit()?`<button class="btn sm ghost" data-delcuota="${esc(q.id)}">Anular esta emisión</button>`:''}</details>`}).join('')||'<p class="empty">No hay recibos con ese estado.</p>':'<p class="empty">Todavía no se ha emitido ninguna cuota.</p>'}
+</div>`;
+}
+function comGastos(){
+const gs=its('gasto').sort((a,b)=>b.f.localeCompare(a.f));const fs=its('fondo').sort((a,b)=>b.f.localeCompare(a.f));
+return`${canEdit()?`<div class="card"><h2>Registrar gasto común</h2><form id="fGasto"><div class="grid">
+<div><label for="gF">Fecha</label><input id="gF" type="date" required value="${hoy()}"></div>
+<div><label for="gC">Partida</label><select id="gC">${GASTOS_COM.map(g=>`<option>${g}</option>`).join('')}</select></div>
+<div><label for="gI">Importe (€)</label><input id="gI" inputmode="decimal" required placeholder="0,00"></div>
+<div><label for="gPv">Proveedor / nº de factura</label><input id="gPv" maxlength="80" placeholder="Ej.: Limpiezas Loja, fra. 123"></div>
+</div>${adjInput('gAdj','Factura (foto o PDF, opcional)')}<p><button class="btn gold">Añadir gasto</button></p></form></div>`:''}
+<div class="card"><h2>Gastos comunes · ${eur(gastado())}</h2>${gs.length?`<ul class="list">${gs.map(g=>`<li><div class="t">${esc(g.cat)}<small>${fdate(g.f)}${g.prov?' · '+esc(g.prov):''}</small></div><div class="amt neg">−${eur(g.imp)}</div>${adjBtn(g.adj)}${canEdit()?`<button class="btn sm ghost" data-delit="${esc(g.id)}" aria-label="Borrar">✕</button>`:''}</li>`).join('')}</ul>`:'<p class="empty">Sin gastos registrados.</p>'}</div>
+<div class="card"><h2>Fondo de reserva · ${eur(fondo())}</h2>
+${canEdit()?`<form id="fFondo" class="grid"><div><label for="fdC">Concepto</label><input id="fdC" required placeholder="Aportación anual"></div><div><label for="fdI">Importe (€, negativo si se usa)</label><input id="fdI" inputmode="decimal" required placeholder="0,00"></div><div style="align-self:end"><button class="btn">Anotar</button></div></form>`:''}
+${fs.length?`<ul class="list">${fs.map(g=>`<li><div class="t">${esc(g.concepto)}<small>${fdate(g.f)}</small></div><div class="amt ${g.imp<0?'neg':'pos'}">${eur(g.imp)}</div>${canEdit()?`<button class="btn sm ghost" data-delit="${esc(g.id)}" aria-label="Borrar">✕</button>`:''}</li>`).join('')}</ul>`:'<p class="muted">Sin movimientos en el fondo.</p>'}</div>`;
+}
+function comTablon(){
+const an=its('anuncio').sort((a,b)=>b.f.localeCompare(a.f));
+return`${canEdit()?`<div class="card"><h2>Publicar anuncio o documento</h2><form id="fAn"><div class="grid"><div><label for="aT">Título</label><input id="aT" required maxlength="100" placeholder="Junta ordinaria 15/01/2027"></div>
+<div><label for="aTi">Tipo</label><select id="aTi"><option>Anuncio</option><option>Acta</option><option>Presupuesto</option><option>Factura</option><option>Otro</option></select></div></div>
+<div style="margin-top:10px"><label for="aX">Texto</label><textarea id="aX" rows="4" maxlength="6000" placeholder="Escribe el anuncio o pega el contenido del acta"></textarea></div>${adjInput('aAdj','Documento adjunto (acta, presupuesto, factura… foto o PDF)')}<p><button class="btn gold">Publicar</button></p></form></div>`:''}
+<div class="card"><h2>Tablón y documentos</h2>${an.length?an.map(a=>`<article style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b>${esc(a.titulo)}</b><span class="pill p-pen">${esc(a.tipo||'Anuncio')}</span></div><p class="muted" style="margin:4px 0">${fdate(a.f)}</p><p style="white-space:pre-wrap;margin:6px 0">${esc(a.texto)}</p>${a.adj?`<p><button class="btn sm" data-ver="${esc(a.adj)}">📎 Ver documento</button></p>`:''}${canEdit()?`<button class="btn sm ghost" data-delit="${esc(a.id)}">Retirar</button>`:''}</article>`).join(''):'<p class="empty">No hay anuncios.</p>'}</div>`;
+}
+function comAjustes(){
+const sc=r2(viv().reduce((a,v)=>a+(+v.coef||0),0));const year=+hoy().slice(0,4);const link=BASE+'?c='+C().codigo;
+return`<div class="card"><h2>Invitar a vecinos</h2><p>Código de la comunidad: <b style="font-size:22px;letter-spacing:3px">${esc(C().codigo)}</b></p>
+<p class="muted">Cada vecino crea su cuenta y se une con este código o con el enlace. Entra como vecino; tú decides quién es tesorero.</p>
+<div class="row"><button class="btn ghost" id="copiarLink">Copiar enlace</button><a class="btn gold" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Únete a la comunidad '+(C().nombre||'')+' en Cuentas Fácil: '+link)}">Enviar por WhatsApp</a></div></div>
+<div class="card"><h2>Vecinos con cuenta (${S.miembros.length})</h2><ul class="list">${S.miembros.map(m=>{const p=S.perfiles[m.user_id]||{};const yo=m.user_id===S.uid;
+return`<li><div class="t">${esc(p.nombre||'Vecino')}${yo?' (tú)':''}<small>${esc(p.email||'')}${m.viv_id?' · '+esc(vivNom(m.viv_id)):''}</small></div>
+${isAdmin()&&!yo?`<select data-rol="${m.user_id}" style="width:auto">${Object.entries(ROLES).map(([k,t])=>`<option value="${k}" ${m.rol===k?'selected':''}>${t}</option>`).join('')}</select><button class="btn sm ghost" data-quitar="${m.user_id}" aria-label="Quitar">✕</button>`:`<span class="pill p-pen">${ROLES[m.rol]}</span>`}</li>`}).join('')}</ul>
+<p><button class="btn sm ghost" id="salirCom">Salir de esta comunidad</button></p></div>
+<div class="card"><h2>Informes</h2><p class="muted">Se descargan en formato Excel (CSV) con la cabecera de Cuentas Fácil · JMB.</p>
+<div class="row"><button class="btn ghost" data-inf="estado">Estado de cuentas</button><button class="btn ghost" data-inf="deudores">Listado de deudores</button>
+<select id="infY" style="width:auto">${[year,year-1,year-2].map(y=>`<option>${y}</option>`).join('')}</select><button class="btn ghost" data-inf="liq">Liquidación anual</button></div></div>
+${isAdmin()?`<div class="card"><h2>Datos de la comunidad</h2><form id="fCom"><div class="grid">
+<div><label for="eN">Nombre</label><input id="eN" required value="${esc(C().nombre)}"></div><div><label for="eCif">CIF</label><input id="eCif" value="${esc(C().cif)}"></div>
+<div><label for="eMet">Reparto por defecto</label><select id="eMet"><option value="coef" ${C().metodo!=='igual'?'selected':''}>Según coeficiente</option><option value="igual" ${C().metodo==='igual'?'selected':''}>A partes iguales</option></select></div>
+<div><label for="eDm">Moroso tras (días)</label><input id="eDm" type="number" min="1" max="365" value="${diasMoroso()}"></div></div>
+<div style="margin-top:10px"><label for="eDir">Dirección</label><input id="eDir" value="${esc(C().dir)}"></div><p><button class="btn">Guardar datos</button></p></form></div>
+<div class="card"><h2>Viviendas y locales</h2><p class="muted">Suma de coeficientes: <b class="${Math.abs(sc-100)>0.01?'neg':'pos'}">${String(sc).replace('.',',')} %</b>${Math.abs(sc-100)>0.01?' (debería ser 100 %)':''}</p>
+<div class="scroll"><table class="wide"><thead><tr><th>Vivienda</th><th>Propietario</th><th class="n">Coef. %</th><th></th></tr></thead><tbody>
+${viv().map((v,i)=>`<tr><td><input data-vn="${i}" value="${esc(v.nom)}" maxlength="30"></td><td><input data-vp="${i}" value="${esc(v.prop||'')}" maxlength="60" placeholder="Nombre"></td><td class="n"><input data-vc="${i}" inputmode="decimal" style="width:90px;text-align:right" value="${String(v.coef).replace('.',',')}"></td><td><button class="btn sm ghost" data-delviv="${i}" aria-label="Quitar">✕</button></td></tr>`).join('')}
+</tbody></table></div><div class="row" style="margin-top:10px"><button class="btn ghost" id="addViv">+ Añadir vivienda</button><button class="btn" id="saveViv">Guardar viviendas</button><button class="btn ghost" id="igualCoef">Igualar coeficientes</button></div></div>`:''}`;
+}
+/* ---------- descargas e informes ---------- */
+const csv=rows=>'﻿'+rows.map(r=>r.map(v=>{const s=typeof v==='number'?String(v).replace('.',','):String(v??'');return/[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(';')).join('\r\n');
+function bajar(nombre,data,tipo){const u=URL.createObjectURL(new Blob([data],{type:tipo||'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+function informe(tipo){
+const cab=[['Cuentas Fácil · JMB'],[C().nombre||''],[C().dir||''],[C().cif?'CIF '+C().cif:''],['Generado el '+fdate(hoy())],[]];
+if(tipo==='deudores'){
+const rows=viv().map(v=>{const rs=its('recibo').filter(r=>r.viv===v.id&&!r.pagado);return[v.nom,v.prop||'',rs.length,deudaViv(v.id),rs.some(r=>estadoRec(r)==='moroso')?'Moroso':'Pendiente']}).filter(r=>r[3]>0);
+return bajar('deudores.csv',csv([...cab,['Listado de deudores'],['Vivienda','Propietario','Recibos','Importe (€)','Estado'],...rows,[],['Total','','',r2(rows.reduce((a,r)=>a+r[3],0))]]));
+}
+if(tipo==='estado')return bajar('estado-de-cuentas.csv',csv([...cab,['Estado de cuentas'],['Concepto','Importe (€)'],['Cobrado',cobrado()],['Gastos',-gastado()],['Saldo',r2(cobrado()-gastado())],['Fondo de reserva',fondo()],[],
+['Vivienda','Propietario','Coef. %','Emitido (€)','Pagado (€)','Debe (€)'],...viv().map(v=>{const rs=its('recibo').filter(r=>r.viv===v.id);return[v.nom,v.prop||'',v.coef,r2(rs.reduce((a,r)=>a+r.imp,0)),r2(rs.filter(r=>r.pagado).reduce((a,r)=>a+r.imp,0)),deudaViv(v.id)]})]));
+const y=$('#infY').value;const g=its('gasto').filter(x=>x.f.startsWith(y));const rc=its('recibo').filter(r=>r.pagado&&(r.fpago||'').startsWith(y));const fd=its('fondo').filter(x=>x.f.startsWith(y));
+const porP={};g.forEach(x=>porP[x.cat]=r2((porP[x.cat]||0)+x.imp));const ing=r2(rc.reduce((a,r)=>a+r.imp,0)),gas=r2(g.reduce((a,x)=>a+x.imp,0));
+bajar('liquidacion-'+y+'.csv',csv([...cab,['Liquidación anual '+y],['Ingresos por cuotas cobradas',ing],[],['Gastos por partida','Importe (€)'],...Object.entries(porP),['Total gastos',gas],[],['Resultado del ejercicio',r2(ing-gas)],['Movimiento del fondo de reserva',r2(fd.reduce((a,x)=>a+x.imp,0))],[],
+['Detalle de gastos'],['Fecha','Partida','Proveedor','Importe (€)'],...g.sort((a,b)=>a.f.localeCompare(b.f)).map(x=>[fdate(x.f),x.cat,x.prov||'',x.imp])]));
+}
+/* ---------- importación CSV ---------- */
+let csvRows=[];
+function parseCSV(txt){
+const lines=txt.replace(/^﻿/,'').split(/\r?\n/).filter(l=>l.trim());if(!lines.length)return[];
+const sep=lines[0].includes('\t')?'\t':(lines[0].match(/;/g)||[]).length>=(lines[0].match(/,/g)||[]).length?';':',';
+const split=l=>{const o=[];let cur='',q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===sep&&!q){o.push(cur);cur=''}else cur+=ch}o.push(cur);return o.map(s=>s.trim())};
+const rows=lines.map(split);const h=rows[0].map(x=>x.toLowerCase());
+let iF=h.findIndex(x=>/fecha/.test(x)),iC=h.findIndex(x=>/concepto|descrip|detalle|movimiento/.test(x)),iI=h.findIndex(x=>/importe|cantidad|amount/.test(x));
+const hasH=iF>=0||iI>=0;if(!hasH){iF=0;iC=1;iI=2}if(iC<0)iC=1;
+const out=[];
+for(const r of rows.slice(hasH?1:0)){
+const fr=r[iF]||'';let f='',m;
+if(m=fr.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/))f=(m[3].length===2?'20'+m[3]:m[3])+'-'+pad(m[2])+'-'+pad(m[1]);
+else if(m=fr.match(/^(\d{4})-(\d{2})-(\d{2})/))f=m[0];
+const imp=num(r[iI]);if(!f||!Number.isFinite(imp)||!imp)continue;
+const desc=(r[iC]||'').slice(0,120);const gu=GUESS.find(([re])=>re.test(desc));const t=imp<0?'g':'i';
+let cat=gu?gu[1]:(t==='g'?'Otros gastos':'Otros ingresos');
+if(!cats().some(c=>c.n===cat&&c.t===t))cat=cats().find(c=>c.t===t)?.n||cat;
+out.push({f,t,imp:Math.abs(imp),cat,desc});
+}
+return out;
+}
+/* ---------- textos legales ---------- */
+const LEGAL={aviso:`<h3>Aviso legal</h3><p><b>Marca:</b> JMB · <b>Titular:</b> Juan Manuel Bautista González · <b>NIF:</b> 15516789T</p>
+<p>Cuentas Fácil es una aplicación web gratuita y sin ánimo comercial para llevar las cuentas del hogar y consultar o gestionar las de una comunidad de propietarios.</p>
+<p>Es una herramienta de apoyo: sus cálculos e informes no sustituyen a la contabilidad oficial de la comunidad ni al asesoramiento de un administrador de fincas colegiado. Se ofrece tal cual, sin garantía de disponibilidad; se recomienda descargar los datos periódicamente.</p>
+<p>Cada usuario es responsable de custodiar su contraseña y de los datos que introduce, en especial los de terceros (propietarios de las viviendas). El diseño, el código y la marca JMB pertenecen a su titular. Se rige por la legislación española.</p>`,
+priv:`<h3>Política de privacidad</h3><p><b>Responsable:</b> Juan Manuel Bautista González (JMB), NIF 15516789T.</p>
+<p><b>Datos:</b> nombre, email y contraseña (cifrada; nadie puede leerla). En Mi casa, los movimientos que apuntas y las fotos de tickets o facturas que adjuntes. En Mi comunidad, vivienda, recibos, pagos, gastos, anuncios y documentos adjuntos. Los archivos se guardan en un almacén privado: solo se abren con un enlace temporal para quien tiene permiso.</p>
+<p><b>Quién los ve:</b> lo de Mi casa, solo tú. Lo de la comunidad, los miembros de esa comunidad: el presidente y el tesorero gestionan; los vecinos consultan. Nadie ve los datos de una comunidad a la que no pertenece.</p>
+<p><b>Finalidad y base legal:</b> prestarte el servicio que solicitas al registrarte y gestionar la comunidad conforme a la Ley de Propiedad Horizontal (art. 6.1.a, b, c y f RGPD). Sin publicidad, sin cesión ni venta de datos.</p>
+<p><b>Proveedores técnicos:</b> Supabase (base de datos y acceso, servidores en la Unión Europea) y GitHub Pages (alojamiento de la web), con las garantías del RGPD.</p>
+<p><b>Conservación y derechos:</b> mientras mantengas tu cuenta. Desde Mi casa › Ajustes y cuenta puedes descargar tus datos y borrar tu cuenta en cualquier momento. Puedes reclamar ante la AEPD (www.aepd.es).</p>`,
+cookies:`<h3>Cookies</h3><p>Cuentas Fácil no usa cookies de publicidad ni de analítica. Solo guarda en tu navegador lo imprescindible para mantener tu sesión iniciada y recordar la última pantalla que usaste.</p>`};
+function abrirLegal(k){$('#dlgIn').innerHTML=LEGAL[k]+'<p><button class="btn" id="cerrarDlg">Cerrar</button></p>';try{$('#dlg').showModal()}catch{$('#dlg').setAttribute('open','')}}
+/* ---------- eventos ---------- */
+const confirmar=(b,txt)=>{if(b.dataset.sure==='1')return true;const o=b.textContent;b.dataset.sure='1';b.textContent=txt||'¿Seguro?';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent=o}},3500);return false};
+document.addEventListener('click',async ev=>{
+const b=ev.target.closest('button,[data-legal]');if(!b)return;const d=b.dataset;
+if(d.legal){ev.preventDefault();abrirLegal(d.legal);return}
+if(d.ver){verAdj(d.ver);return}
+if(b.id==='cerrarDlg'){$('#dlg').close?.();$('#dlg').removeAttribute('open');return}
+if(d.auth){S.auth=d.auth;render();return}
+if(b.id==='m-casa'||b.id==='m-com'){S.mode=b.id==='m-casa'?'casa':'com';ls.set('cf_mode',S.mode);render();return}
+if(d.tab){S.tab[S.mode]=d.tab;S.editMov=null;render();scrollTo(0,0);return}
+if(d.mes){S.mes=addMes(S.mes,+d.mes);render();return}
+if(d.go){S.tab.casa=d.go;render();return}
+if(d.tipo){if(!S.editMov){S.tipo=d.tipo;render()}return}
+if(b.id==='empezar'){if(await saveCfg({consent:hoy()})){toast('¡Listo! Ya puedes apuntar tus cuentas');render()}return}
+if(d.edit){S.editMov=S.movs.find(x=>x.id===d.edit);render();scrollTo(0,0);return}
+if(b.id==='cancelEd'){S.editMov=null;render();return}
+if(d.del){if(!confirmar(b,'¿Borrar?'))return;const mv0=S.movs.find(x=>x.id===d.del);if(chk(await S.sb.from('movs').delete().eq('id',d.del))){borrarAdj([mv0?.adj]);S.movs=S.movs.filter(x=>x.id!==d.del);toast('Movimiento borrado');render()}return}
+if(d.delcta!==undefined){const c=ctas().slice();if(c.length<2){toast('Debe quedar al menos una cuenta');return}c.splice(+d.delcta,1);await saveCfg({ctas:c});render();return}
+if(d.delcat!==undefined){const c=cats().slice();c.splice(+d.delcat,1);await saveCfg({cats:c});render();return}
+if(d.delrec!==undefined){const r=(S.cfg.rec||[]).slice();r.splice(+d.delrec,1);await saveCfg({rec:r});toast('Ya no se repetirá');render();return}
+if(b.id==='salir'){await S.sb.auth.signOut();return}
+if(b.id==='expCasa')return bajar('mi-casa-movimientos.csv',csv([['Cuentas Fácil · JMB · Mi casa'],['Generado el '+fdate(hoy())],[],['Fecha','Tipo','Categoría','Cuenta','Descripción','Importe (€)'],...S.movs.slice().sort((a,b)=>a.f.localeCompare(b.f)).map(x=>[fdate(x.f),x.t==='i'?'Ingreso':'Gasto',x.cat,x.cta,x.desc||'',x.t==='i'?x.imp:-x.imp])]));
+if(b.id==='expJson')return bajar('cuentas-facil-mis-datos.json',JSON.stringify({responsable:'Juan Manuel Bautista González (JMB)',generado:hoy(),perfil:S.perfil,ajustes:S.cfg,movimientos:S.movs,comunidades:S.coms.map(c=>({nombre:c.comunidades.nombre,rol:c.rol,vivienda:c.viv_id}))},null,2),'application/json');
+if(b.id==='borrarCuenta'){$('#borrarZona').innerHTML=`<div class="alert bad">Se borrará tu cuenta, tus <b>${S.movs.length} movimientos</b> y tu pertenencia a las comunidades. Si eres el único presidente, el cargo pasa a otro miembro. No se puede deshacer.<div class="row" style="margin-top:8px"><button class="btn red" id="borrarSi">Sí, borrar mi cuenta</button><button class="btn ghost" id="borrarNo">Cancelar</button></div></div>`;return}
+if(b.id==='borrarNo'){$('#borrarZona').innerHTML='';return}
+if(b.id==='borrarSi'){b.disabled=true;b.textContent='Borrando…';try{for(;;){const{data:fl}=await S.sb.storage.from(BUCKET).list(S.uid,{limit:100});if(!fl?.length)break;await borrarAdj(fl.map(x=>S.uid+'/'+x.name));if(fl.length<100)break}}catch{}if(chk(await S.sb.rpc('borrar_mi_cuenta'))){await S.sb.auth.signOut();toast('Tu cuenta y tus datos se han borrado')}return}
+if(d.frec){S.filtroRec=d.frec;render();return}
+if(b.id==='qVer'){const t=num($('#qI').value);if(!(t>0)){toast('Indica el importe total');return}
+$('#qPrev').innerHTML=`<div class="scroll" style="margin-top:10px"><table><thead><tr><th>Vivienda</th><th class="n">Cuota</th></tr></thead><tbody>${reparto(t,$('#qM').value).map(a=>`<tr><td>${esc(vivNom(a.viv))}</td><td class="n">${eur(a.imp)}</td></tr>`).join('')}</tbody></table></div>`;return}
+if(d.pagar){const r=S.items.find(x=>x.id===d.pagar);if(!r)return;b.disabled=true;if(await comSet(r.id,{...r,pagado:!r.pagado,fpago:r.pagado?'':hoy()}))render();return}
+if(d.delcuota){if(!confirmar(b,'Pulsa otra vez para anular todos sus recibos'))return;b.disabled=true;
+if(await comDel([d.delcuota,...its('recibo').filter(r=>r.cuota===d.delcuota).map(r=>r.id)])){toast('Emisión anulada');render()}return}
+if(d.delit){if(!confirmar(b))return;const it0=S.items.find(x=>x.id===d.delit);if(await comDel([d.delit])){borrarAdj([it0?.adj]);render()}return}
+if(d.inf){informe(d.inf);return}
+if(b.id==='copiarLink'){try{await navigator.clipboard.writeText(BASE+'?c='+C().codigo);toast('Enlace copiado')}catch{toast(BASE+'?c='+C().codigo)}return}
+if(d.quitar){if(!confirmar(b,'¿Quitar?'))return;if(chk(await S.sb.from('com_miembros').delete().eq('com_id',S.comId).eq('user_id',d.quitar))){await loadCom();render()}return}
+if(b.id==='salirCom'){if(!confirmar(b,'Pulsa otra vez para salir'))return;if(chk(await S.sb.rpc('salir_comunidad',{p_com:S.comId}))){S.comId='';await loadComs();toast('Has salido de la comunidad');render()}return}
+if(b.id==='addViv'){const v=viv().slice();v.push({id:nid(),nom:'Nueva',coef:0,prop:''});if(await comSaveCfg({viv:v}))render();return}
+if(d.delviv!==undefined){const v=viv().slice();if(its('recibo').some(r=>r.viv===v[+d.delviv].id)){toast('Tiene recibos: no se puede quitar');return}v.splice(+d.delviv,1);if(await comSaveCfg({viv:v}))render();return}
+if(b.id==='igualCoef'){const v=viv();const n=v.length;if(!n)return;const base=Math.floor(10000/n)/100;if(await comSaveCfg({viv:v.map((x,i)=>({...x,coef:i===0?r2(100-base*(n-1)):base}))})){toast('Coeficientes igualados');render()}return}
+if(b.id==='saveViv'){const v=viv().map((x,i)=>({...x,nom:$(`[data-vn="${i}"]`).value.trim()||x.nom,prop:$(`[data-vp="${i}"]`).value.trim(),coef:num($(`[data-vc="${i}"]`).value)||0}));
+if(await comSaveCfg({viv:v})){toast('Viviendas guardadas');render()}return}
+if(b.id==='csvOk'){b.disabled=true;b.textContent='Importando…';const cta=$('#csvCta').value;const n=await addMovs(csvRows.map(r=>({...r,cta})));csvRows=[];toast(n+' movimientos importados');render();return}
+});
+document.addEventListener('submit',async ev=>{
+ev.preventDefault();const f=ev.target;const btn=f.querySelector('button:not([type=button])');
+const lock=()=>{if(btn)btn.disabled=true},unlock=()=>{if(btn&&btn.isConnected)btn.disabled=false};
+lock();try{
+if(f.id==='fLogin'){const{error}=await S.sb.auth.signInWithPassword({email:$('#lE').value.trim(),password:$('#lP').value});if(error)toast(ERR(error.message));return}
+if(f.id==='fReg'){const{data,error}=await S.sb.auth.signUp({email:$('#gE').value.trim(),password:$('#gP').value,options:{emailRedirectTo:BASE+(S.codigoUrl?'?c='+S.codigoUrl:''),data:{nombre:$('#gN').value.trim(),consent:'true'}}});
+if(error){toast(ERR(error.message));return}
+if(!data.session){$('#app').innerHTML=`<div class="card" style="max-width:440px;margin:0 auto"><h2>Revisa tu email</h2><p>Te hemos enviado un enlace a <b>${esc($('#gE')?.value||'')}</b> para activar tu cuenta.</p><button class="btn ghost" data-auth="login">Volver</button></div>`}return}
+if(f.id==='fRec'){await S.sb.auth.resetPasswordForEmail($('#rE').value.trim(),{redirectTo:BASE});toast('Si el email está registrado, recibirás un enlace.');S.auth='login';render();return}
+if(f.id==='fNueva'){const p=$('#p1').value;if(p.length<8){toast('Mínimo 8 caracteres');return}if(p!==$('#p2').value){toast('Las contraseñas no coinciden');return}
+const{error}=await S.sb.auth.updateUser({password:p});if(error){toast(ERR(error.message));return}S.auth='login';toast('Contraseña actualizada');await arrancarSesion();return}
+if(f.id==='fPerfil'){const n=$('#pN').value.trim();if(n&&chk(await S.sb.from('perfiles').update({nombre:n}).eq('id',S.uid))){S.perfil.nombre=n;toast('Nombre guardado')}return}
+if(f.id==='fMov'){const imp=num($('#mImp').value);if(!(imp>0)){toast('Importe no válido');return}
+const t=S.editMov?S.editMov.t:S.tipo;const m={f:$('#mF').value,t,imp,cat:$('#mCat').value,cta:$('#mCta').value,desc:$('#mD').value.trim()};
+const mid=S.editMov?S.editMov.id:'m'+nid();const adj=await subir($('#mAdj'),S.uid,mid);if(adj===null)return;
+m.adj=adj||(S.editMov?.adj||'');
+if(S.editMov){if(S.editMov.rec)m.rec=S.editMov.rec;if(await addMov(m,S.editMov.id)){S.editMov=null;toast('Cambios guardados')}}
+else{const rep=+$('#mRep').value;const ok=await addMov(m,mid);
+if(ok&&rep){const id=nid().slice(-6);await saveCfg({rec:[...(S.cfg.rec||[]),{id,t,imp,cat:m.cat,cta:m.cta,desc:m.desc,dia:+m.f.slice(8,10),freq:rep,start:m.f.slice(0,7),done:m.f.slice(0,7)}]})}
+if(ok){toast(t==='g'?'Gasto añadido':'Ingreso añadido');S.mes=m.f.slice(0,7)}}
+render();return}
+if(f.id==='fCta'){const n=$('#nCta').value.trim();if(n&&!ctas().includes(n)){await saveCfg({ctas:[...ctas(),n]});render()}return}
+if(f.id==='fCat'){const n=$('#nCat').value.trim();if(n&&!cats().some(c=>c.n===n)){await saveCfg({cats:[...cats(),{n,t:$('#tCat').value,p:0}]});render()}return}
+if(f.id==='fUnir'){const{data,error}=await S.sb.rpc('unirse_comunidad',{p_codigo:$('#uC').value.trim()});if(error){toast(ERR(error.message));return}
+S.comId=data;S.codigoUrl='';history.replaceState(null,'',BASE);await loadComs();S.tab.com='resumen';toast('¡Ya formas parte de la comunidad!');render();return}
+if(f.id==='fAlta'){const n=Math.max(1,Math.min(300,+$('#cNv').value||1));const base=Math.floor(10000/n)/100;
+const v=[...Array(n)].map((_,i)=>({id:nid()+i,nom:'Vivienda '+(i+1),coef:i===0?r2(100-base*(n-1)):base,prop:''}));
+const{data,error}=await S.sb.rpc('crear_comunidad',{p_nombre:$('#cN').value.trim(),p_cif:$('#cCif').value.trim(),p_dir:$('#cDir').value.trim(),p_metodo:$('#cMet').value,p_viv:v});
+if(error){toast(ERR(error.message));return}S.comId=data;await loadComs();S.tab.com='ajustes';toast('Comunidad creada');render();return}
+if(f.id==='fCom'){if(await comSaveCfg({nombre:$('#eN').value.trim(),cif:$('#eCif').value.trim(),dir:$('#eDir').value.trim(),metodo:$('#eMet').value,dias_moroso:Math.max(1,+$('#eDm').value||30)}))toast('Datos guardados');render();return}
+if(f.id==='fCuota'){const t=num($('#qI').value);if(!(t>0)){toast('Indica el importe total');return}if(!viv().length){toast('Primero añade viviendas');return}
+const q={k:'cuota',id:'q'+nid(),f:hoy(),concepto:$('#qC').value.trim(),tipo:$('#qT').value,total:t,venc:$('#qV').value,metodo:$('#qM').value};
+const recs=reparto(t,q.metodo).map(a=>({com_id:S.comId,id:'r'+nid()+a.viv.slice(-3),k:'recibo',data:{cuota:q.id,viv:a.viv,imp:a.imp,venc:q.venc,pagado:false,fpago:''}}));
+if(await comSet(q.id,q)&&chk(await S.sb.from('com_items').insert(recs))){S.items.push(...recs.map(r=>({...r.data,id:r.id,k:'recibo'})));S.openQ.add(q.id);toast(recs.length+' recibos emitidos')}
+render();return}
+if(f.id==='fGasto'){const imp=num($('#gI').value);if(!(imp>0)){toast('Importe no válido');return}const id='g'+nid();const adj=await subir($('#gAdj'),'com/'+S.comId,id);if(adj===null)return;
+if(await comSet(id,{k:'gasto',f:$('#gF').value,cat:$('#gC').value,prov:$('#gPv').value.trim(),imp,adj}))toast('Gasto añadido');render();return}
+if(f.id==='fFondo'){const imp=num($('#fdI').value);if(!imp){toast('Importe no válido');return}const id='f'+nid();
+if(await comSet(id,{k:'fondo',f:hoy(),concepto:$('#fdC').value.trim(),imp}))toast('Anotado en el fondo');render();return}
+if(f.id==='fAn'){const id='a'+nid();const adj=await subir($('#aAdj'),'com/'+S.comId,id);if(adj===null)return;if(await comSet(id,{k:'anuncio',f:hoy(),titulo:$('#aT').value.trim(),tipo:$('#aTi').value,texto:$('#aX').value.trim(),adj}))toast('Publicado');render();return}
+}finally{unlock()}
+});
+document.addEventListener('change',async ev=>{
+const e=ev.target;
+if(e.id==='selCom'){S.comId=e.value;ls.set('cf_com',S.comId);S.comOk=false;render();await loadCom();render();return}
+if(e.id==='miViv'){if(chk(await S.sb.rpc('elegir_vivienda',{p_com:S.comId,p_viv:e.value}))){miCom().viv_id=e.value||null;const m=S.miembros.find(x=>x.user_id===S.uid);if(m)m.viv_id=e.value;render()}return}
+if(e.dataset.rol){if(chk(await S.sb.from('com_miembros').update({rol:e.value}).eq('com_id',S.comId).eq('user_id',e.dataset.rol))){toast('Papel actualizado');await loadCom();render()}return}
+if(e.dataset.presu!==undefined){const c=cats().map(x=>({...x}));c[+e.dataset.presu].p=num(e.value)||0;if(await saveCfg({cats:c}))toast('Presupuesto guardado');render();return}
+if(e.dataset.ini!==undefined){const s={...(S.cfg.saldoIni||{})};s[e.dataset.ini]=num(e.value)||0;if(await saveCfg({saldoIni:s}))toast('Saldo inicial guardado');render();return}
+if(e.id==='csv'&&e.files[0]){csvRows=parseCSV(await e.files[0].text());
+$('#csvPrev').innerHTML=csvRows.length?`<p>${csvRows.length} movimientos encontrados (${csvRows.filter(r=>r.t==='g').length} gastos, ${csvRows.filter(r=>r.t==='i').length} ingresos). Ejemplo: ${fdate(csvRows[0].f)} · ${esc(csvRows[0].desc)} · ${eur(csvRows[0].imp)} → ${esc(csvRows[0].cat)}</p><button class="btn gold" id="csvOk">Importar ${csvRows.length} movimientos</button>`:'<div class="alert">No he encontrado movimientos. Comprueba que el archivo tiene columnas Fecha, Concepto e Importe.</div>'}
+});
+document.addEventListener('toggle',ev=>{const q=ev.target.dataset?.q;if(q){ev.target.open?S.openQ.add(q):S.openQ.delete(q)}},true);
+document.addEventListener('input',ev=>{if(ev.target.id==='buscar'){S.q=ev.target.value;const p=ev.target.selectionStart;render();const i=$('#buscar');if(i){i.focus();i.setSelectionRange(p,p)}}});
+/* ---------- arranque ---------- */
+async function arrancarSesion(){
+const{data:{user}}=await S.sb.auth.getUser();
+if(!user){S.uid=null;render();return}
+if(S.uid===user.id&&S.casaOk)return;
+S.uid=user.id;S.email=user.email||'';S.casaOk=false;S.comOk=false;render();
+const{data:p}=await S.sb.from('perfiles').select('*').eq('id',S.uid).maybeSingle();S.perfil=p||{nombre:'',consent:null};
+await loadCasa();render();await genRecurrentes();
+await loadComs();if(S.codigoUrl){S.mode='com';S.tab.com='nueva'}
+render();
+}
+try{
+if(!window.supabase||SUPA_URL.startsWith('__'))throw 0;
+S.sb=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,detectSessionInUrl:true}});
+S.sb.auth.onAuthStateChange((evt)=>{
+if(evt==='PASSWORD_RECOVERY'){S.auth='nueva';S.uid=null;render();return}
+if(evt==='SIGNED_OUT'){Object.assign(S,{uid:null,cfg:null,movs:[],coms:[],items:[],casaOk:false,comOk:false,auth:'login'});render();return}
+if(evt==='SIGNED_IN'||evt==='INITIAL_SESSION')setTimeout(()=>{if(S.auth!=='nueva')arrancarSesion()},0);
+});
+}catch{S.sb=null}
+render();
+}
+</script>
+</body>
+</html>
