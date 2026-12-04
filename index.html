@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+Cuentas Fácil · by JMB · v2.0 (04/12/2026)
+© 2026 Juan Manuel Bautista González (NIF 15516789T). Todos los derechos reservados.
+Autor y creador único. Obra protegida por el RDL 1/1996 (Ley de Propiedad Intelectual), arts. 95-104.
+Prohibida su copia, reproducción, modificación, distribución o explotación sin autorización escrita del autor.
+-->
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -6,6 +12,8 @@
 <title>Cuentas Fácil · JMB</title>
 <meta name="description" content="Cuentas Fácil by JMB: las cuentas de tu casa y de tu comunidad de vecinos, claras y gratis.">
 <meta name="theme-color" content="#0B2545">
+<meta name="author" content="Juan Manuel Bautista González (JMB)">
+<meta name="copyright" content="© 2026 Juan Manuel Bautista González, NIF 15516789T. Todos los derechos reservados.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuentas Fácil">
@@ -110,7 +118,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </header>
 <main id="app"><p class="empty">Cargando…</p></main>
 <footer>© 2026 JMB · Juan Manuel Bautista González · NIF 15516789T ·
-<button data-legal="aviso">Aviso legal</button>·<button data-legal="priv">Privacidad</button>·<button data-legal="cookies">Cookies</button></footer>
+<button data-legal="aviso">Aviso legal</button>·<button data-legal="priv">Privacidad</button>·<button data-legal="cookies">Cookies</button>·<button data-legal="acerca">Acerca de</button></footer>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -516,13 +524,22 @@ return out;
 const LEGAL={aviso:`<h3>Aviso legal</h3><p><b>Marca:</b> JMB · <b>Titular:</b> Juan Manuel Bautista González · <b>NIF:</b> 15516789T</p>
 <p>Cuentas Fácil es una aplicación web gratuita y sin ánimo comercial para llevar las cuentas del hogar y consultar o gestionar las de una comunidad de propietarios.</p>
 <p>Es una herramienta de apoyo: sus cálculos e informes no sustituyen a la contabilidad oficial de la comunidad ni al asesoramiento de un administrador de fincas colegiado. Se ofrece tal cual, sin garantía de disponibilidad; se recomienda descargar los datos periódicamente.</p>
-<p>Cada usuario es responsable de custodiar su contraseña y de los datos que introduce, en especial los de terceros (propietarios de las viviendas). El diseño, el código y la marca JMB pertenecen a su titular. Se rige por la legislación española.</p>`,
+<p>Cada usuario es responsable de custodiar su contraseña y de los datos que introduce, en especial los de terceros (propietarios de las viviendas). El diseño, el código, los textos y la marca JMB son obra y propiedad exclusiva de Juan Manuel Bautista González, que es su creador único. Queda prohibida su copia, reproducción o explotación sin su autorización escrita (ver «Acerca de»). Se rige por la legislación española.</p>`,
 priv:`<h3>Política de privacidad</h3><p><b>Responsable:</b> Juan Manuel Bautista González (JMB), NIF 15516789T.</p>
 <p><b>Datos:</b> nombre, email y contraseña (cifrada; nadie puede leerla). En Mi casa, los movimientos que apuntas y las fotos de tickets o facturas que adjuntes. En Mi comunidad, vivienda, recibos, pagos, gastos, anuncios y documentos adjuntos. Los archivos se guardan en un almacén privado: solo se abren con un enlace temporal para quien tiene permiso.</p>
 <p><b>Quién los ve:</b> lo de Mi casa, solo tú. Lo de la comunidad, los miembros de esa comunidad: el presidente y el tesorero gestionan; los vecinos consultan. Nadie ve los datos de una comunidad a la que no pertenece.</p>
 <p><b>Finalidad y base legal:</b> prestarte el servicio que solicitas al registrarte y gestionar la comunidad conforme a la Ley de Propiedad Horizontal (art. 6.1.a, b, c y f RGPD). Sin publicidad, sin cesión ni venta de datos.</p>
 <p><b>Proveedores técnicos:</b> Supabase (base de datos y acceso, servidores en la Unión Europea) y GitHub Pages (alojamiento de la web), con las garantías del RGPD.</p>
 <p><b>Conservación y derechos:</b> mientras mantengas tu cuenta. Desde Mi casa › Ajustes y cuenta puedes descargar tus datos y borrar tu cuenta en cualquier momento. Puedes reclamar ante la AEPD (www.aepd.es).</p>`,
+acerca:`<h3>Acerca de Cuentas Fácil</h3>
+<p><b>Versión 2.0</b> · publicada el 04/12/2026 · <a href="https://cuentasfacil.github.io" target="_blank" rel="noopener">cuentasfacil.github.io</a></p>
+<p><b>Creador y autor único:</b> Juan Manuel Bautista González · NIF 15516789T · Marca JMB.</p>
+<p><b>© 2026 Juan Manuel Bautista González. Todos los derechos reservados.</b></p>
+<p><b>Propiedad intelectual.</b> Este programa (código fuente, diseño, textos, logotipo y marca JMB) es una obra original de su autor, protegida por el Texto Refundido de la Ley de Propiedad Intelectual (Real Decreto Legislativo 1/1996), en especial los artículos 10.1.i y 95 a 104 sobre programas de ordenador, y por el Convenio de Berna.</p>
+<p><b>Licencia de uso.</b> Cada usuario recibe únicamente un derecho de uso personal, gratuito, no exclusivo e intransferible de la aplicación a través de esta web. No se cede ningún otro derecho.</p>
+<p><b>Queda prohibido</b>, sin autorización previa y por escrito del autor: copiar, reproducir, distribuir, modificar, adaptar, traducir, descompilar o hacer ingeniería inversa del código (salvo en los casos que permite el art. 100 de la Ley), crear obras derivadas, publicar la aplicación en otra dirección o bajo otra marca, o explotarla comercialmente.</p>
+<p><b>Infracciones.</b> Su incumplimiento podrá dar lugar a las acciones civiles de los artículos 138 y siguientes de la Ley de Propiedad Intelectual (cese, retirada e indemnización de daños) y, en su caso, a responsabilidad penal conforme al artículo 270 del Código Penal.</p>
+<p><b>Huella digital de autoría (SHA-256):</b><br><code style="font-size:12px;word-break:break-all">e091078af66b65685750d8528b18139b01bb30306049f6b8f1cba6edb052c3ec</code><br><span class="muted">Calculada sobre el código de la versión 2.0 con este campo a ceros. Junto con el historial fechado de publicación del código, acredita la autoría y la fecha de creación.</span></p>`,
 cookies:`<h3>Cookies</h3><p>Cuentas Fácil no usa cookies de publicidad ni de analítica. Solo guarda en tu navegador lo imprescindible para mantener tu sesión iniciada y recordar la última pantalla que usaste.</p>`};
 function abrirLegal(k){$('#dlgIn').innerHTML=LEGAL[k]+'<p><button class="btn" id="cerrarDlg">Cerrar</button></p>';try{$('#dlg').showModal()}catch{$('#dlg').setAttribute('open','')}}
 /* ---------- eventos ---------- */
@@ -624,6 +641,7 @@ $('#csvPrev').innerHTML=csvRows.length?`<p>${csvRows.length} movimientos encontr
 document.addEventListener('toggle',ev=>{const q=ev.target.dataset?.q;if(q){ev.target.open?S.openQ.add(q):S.openQ.delete(q)}},true);
 document.addEventListener('input',ev=>{if(ev.target.id==='buscar'){S.q=ev.target.value;const p=ev.target.selectionStart;render();const i=$('#buscar');if(i){i.focus();i.setSelectionRange(p,p)}}});
 /* ---------- arranque ---------- */
+try{console.info('Cuentas Fácil · by JMB · © 2026 Juan Manuel Bautista González (NIF 15516789T). Todos los derechos reservados. Prohibida su copia.')}catch{}
 async function arrancarSesion(){
 const{data:{user}}=await S.sb.auth.getUser();
 if(!user){S.uid=null;render();return}
