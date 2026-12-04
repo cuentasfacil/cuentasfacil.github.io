@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-Cuentas Fácil · by JMB · v2.0 (04/12/2026)
+Cuentas Fácil · by JMB · v2.1 (04/12/2026)
 © 2026 Juan Manuel Bautista González (NIF 15516789T). Todos los derechos reservados.
 Autor y creador único. Obra protegida por el RDL 1/1996 (Ley de Propiedad Intelectual), arts. 95-104.
 Prohibida su copia, reproducción, modificación, distribución o explotación sin autorización escrita del autor.
@@ -184,7 +184,7 @@ const fondo=()=>r2(its('fondo').reduce((a,g)=>a+g.imp,0));
 const cuotaDe=r=>S.items.find(x=>x.k==='cuota'&&x.id===r.cuota)||{};
 /* ---------- acceso a datos ---------- */
 const ERR=m=>{m=String(m||'');
-if(/invalid login/i.test(m))return'Email o contraseña incorrectos.';
+if(/invalid login/i.test(m))return'Email o contraseña incorrectos. Si no la recuerdas, pulsa «¿Olvidaste la contraseña?».';
 if(/not confirmed/i.test(m))return'Aún no has confirmado tu email. Revisa tu correo.';
 if(/already registered|already exists/i.test(m))return'Ya existe una cuenta con ese email.';
 if(/rate limit|too many/i.test(m))return'Demasiados intentos. Espera unos minutos.';
@@ -285,21 +285,21 @@ a.innerHTML=S.mode==='casa'?casaView():comView();
 function authView(){
 const v=S.auth;
 const intro=`<div style="max-width:440px;margin:0 auto">`;
-if(v==='nueva')return intro+`<div class="card"><h2>Nueva contraseña</h2><form id="fNueva"><label for="p1">Nueva contraseña</label><input id="p1" type="password" minlength="8" required autocomplete="new-password">
-<label for="p2" style="margin-top:10px">Repetir contraseña</label><input id="p2" type="password" minlength="8" required autocomplete="new-password"><p><button class="btn gold" style="width:100%">Guardar contraseña</button></p></form></div></div>`;
-if(v==='recuperar')return intro+`<div class="card"><h2>Recuperar contraseña</h2><p class="muted">Te enviaremos un enlace para crear una nueva.</p><form id="fRec"><label for="rE">Email</label><input id="rE" type="email" required autocomplete="email"><p><button class="btn gold" style="width:100%">Enviar enlace</button></p></form>
+if(v==='nueva')return intro+`<div class="card"><h2>Nueva contraseña</h2><form id="fNueva"><label for="p1">Nueva contraseña</label><input id="p1" type="password" minlength="8" required autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false">
+<label for="p2" style="margin-top:10px">Repetir contraseña</label><input id="p2" type="password" minlength="8" required autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false"><label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:500"><input type="checkbox" data-mostrar style="width:20px;min-height:20px"> Mostrar contraseña</label><p><button class="btn gold" style="width:100%">Guardar contraseña</button></p></form></div></div>`;
+if(v==='recuperar')return intro+`<div class="card"><h2>Recuperar contraseña</h2><p class="muted">Te enviaremos un enlace para crear una nueva.</p><form id="fRec"><label for="rE">Email</label><input id="rE" type="email" required autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false"><p><button class="btn gold" style="width:100%">Enviar enlace</button></p></form>
 <p style="text-align:center"><button class="btn ghost sm" data-auth="login">Volver</button></p></div></div>`;
 if(v==='registro')return intro+`<div class="card"><h2>Crear cuenta gratis</h2><form id="fReg">
 <label for="gN">Nombre</label><input id="gN" required maxlength="60" autocomplete="name">
-<label for="gE" style="margin-top:10px">Email</label><input id="gE" type="email" required autocomplete="email">
-<label for="gP" style="margin-top:10px">Contraseña (mínimo 8 caracteres)</label><input id="gP" type="password" minlength="8" required autocomplete="new-password">
+<label for="gE" style="margin-top:10px">Email</label><input id="gE" type="email" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+<label for="gP" style="margin-top:10px">Contraseña (mínimo 8 caracteres)</label><input id="gP" type="password" minlength="8" required autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false"><label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:500"><input type="checkbox" data-mostrar style="width:20px;min-height:20px"> Mostrar contraseña</label>
 <label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-weight:500;margin-top:12px"><input type="checkbox" id="gOk" required style="width:22px;min-height:22px;margin-top:2px"><span>Acepto el <a href="#" data-legal="aviso">aviso legal</a> y la <a href="#" data-legal="priv">política de privacidad</a>.</span></label>
 <p><button class="btn gold" style="width:100%">Crear cuenta</button></p></form>
 <p style="text-align:center" class="muted">¿Ya tienes cuenta? <button class="btn ghost sm" data-auth="login">Inicia sesión</button></p></div></div>`;
 return intro+`<section class="hero" style="grid-template-columns:1fr"><div class="big"><div class="k">Bienvenido</div><div class="v" style="font-size:clamp(26px,6vw,36px)">Tus cuentas, claras.</div><div class="d">La casa, privada y solo tuya. La comunidad, compartida con tus vecinos.</div></div></section>
 <div class="card"><h2>Iniciar sesión</h2>${S.codigoUrl?`<div class="alert">Te han invitado a una comunidad. Entra o crea tu cuenta para unirte.</div>`:''}<form id="fLogin">
-<label for="lE">Email</label><input id="lE" type="email" required autocomplete="email">
-<label for="lP" style="margin-top:10px">Contraseña</label><input id="lP" type="password" required autocomplete="current-password">
+<label for="lE">Email</label><input id="lE" type="email" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+<label for="lP" style="margin-top:10px">Contraseña</label><input id="lP" type="password" required autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"><label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:500"><input type="checkbox" data-mostrar style="width:20px;min-height:20px"> Mostrar contraseña</label>
 <p><button class="btn gold" style="width:100%">Entrar</button></p></form>
 <div class="row" style="justify-content:space-between"><button class="btn ghost sm" data-auth="recuperar">¿Olvidaste la contraseña?</button><button class="btn sm" data-auth="registro">Crear cuenta</button></div></div></div>`;
 }
@@ -532,14 +532,14 @@ priv:`<h3>Política de privacidad</h3><p><b>Responsable:</b> Juan Manuel Bautist
 <p><b>Proveedores técnicos:</b> Supabase (base de datos y acceso, servidores en la Unión Europea) y GitHub Pages (alojamiento de la web), con las garantías del RGPD.</p>
 <p><b>Conservación y derechos:</b> mientras mantengas tu cuenta. Desde Mi casa › Ajustes y cuenta puedes descargar tus datos y borrar tu cuenta en cualquier momento. Puedes reclamar ante la AEPD (www.aepd.es).</p>`,
 acerca:`<h3>Acerca de Cuentas Fácil</h3>
-<p><b>Versión 2.0</b> · publicada el 04/12/2026 · <a href="https://cuentasfacil.github.io" target="_blank" rel="noopener">cuentasfacil.github.io</a></p>
+<p><b>Versión 2.1</b> · publicada el 04/12/2026 · <a href="https://cuentasfacil.github.io" target="_blank" rel="noopener">cuentasfacil.github.io</a></p>
 <p><b>Creador y autor único:</b> Juan Manuel Bautista González · NIF 15516789T · Marca JMB.</p>
 <p><b>© 2026 Juan Manuel Bautista González. Todos los derechos reservados.</b></p>
 <p><b>Propiedad intelectual.</b> Este programa (código fuente, diseño, textos, logotipo y marca JMB) es una obra original de su autor, protegida por el Texto Refundido de la Ley de Propiedad Intelectual (Real Decreto Legislativo 1/1996), en especial los artículos 10.1.i y 95 a 104 sobre programas de ordenador, y por el Convenio de Berna.</p>
 <p><b>Licencia de uso.</b> Cada usuario recibe únicamente un derecho de uso personal, gratuito, no exclusivo e intransferible de la aplicación a través de esta web. No se cede ningún otro derecho.</p>
 <p><b>Queda prohibido</b>, sin autorización previa y por escrito del autor: copiar, reproducir, distribuir, modificar, adaptar, traducir, descompilar o hacer ingeniería inversa del código (salvo en los casos que permite el art. 100 de la Ley), crear obras derivadas, publicar la aplicación en otra dirección o bajo otra marca, o explotarla comercialmente.</p>
 <p><b>Infracciones.</b> Su incumplimiento podrá dar lugar a las acciones civiles de los artículos 138 y siguientes de la Ley de Propiedad Intelectual (cese, retirada e indemnización de daños) y, en su caso, a responsabilidad penal conforme al artículo 270 del Código Penal.</p>
-<p><b>Huella digital de autoría (SHA-256):</b><br><code style="font-size:12px;word-break:break-all">e091078af66b65685750d8528b18139b01bb30306049f6b8f1cba6edb052c3ec</code><br><span class="muted">Calculada sobre el código de la versión 2.0 con este campo a ceros. Junto con el historial fechado de publicación del código, acredita la autoría y la fecha de creación.</span></p>`,
+<p><b>Huella digital de autoría (SHA-256):</b><br><code style="font-size:12px;word-break:break-all">5ef841781098944a23625906c5ac5ed9dd66f9e69aeb9a62c7508add7ab9a82b</code><br><span class="muted">Calculada sobre el código de la versión 2.1 con este campo a ceros. Junto con el historial fechado de publicación del código, acredita la autoría y la fecha de creación.</span></p>`,
 cookies:`<h3>Cookies</h3><p>Cuentas Fácil no usa cookies de publicidad ni de analítica. Solo guarda en tu navegador lo imprescindible para mantener tu sesión iniciada y recordar la última pantalla que usaste.</p>`};
 function abrirLegal(k){$('#dlgIn').innerHTML=LEGAL[k]+'<p><button class="btn" id="cerrarDlg">Cerrar</button></p>';try{$('#dlg').showModal()}catch{$('#dlg').setAttribute('open','')}}
 /* ---------- eventos ---------- */
@@ -590,13 +590,13 @@ document.addEventListener('submit',async ev=>{
 ev.preventDefault();const f=ev.target;const btn=f.querySelector('button:not([type=button])');
 const lock=()=>{if(btn)btn.disabled=true},unlock=()=>{if(btn&&btn.isConnected)btn.disabled=false};
 lock();try{
-if(f.id==='fLogin'){const{error}=await S.sb.auth.signInWithPassword({email:$('#lE').value.trim(),password:$('#lP').value});if(error)toast(ERR(error.message));return}
-if(f.id==='fReg'){const{data,error}=await S.sb.auth.signUp({email:$('#gE').value.trim(),password:$('#gP').value,options:{emailRedirectTo:BASE+(S.codigoUrl?'?c='+S.codigoUrl:''),data:{nombre:$('#gN').value.trim(),consent:'true'}}});
+if(f.id==='fLogin'){const{error}=await S.sb.auth.signInWithPassword({email:$('#lE').value.trim().toLowerCase(),password:$('#lP').value});if(error)toast(ERR(error.message));return}
+if(f.id==='fReg'){const{data,error}=await S.sb.auth.signUp({email:$('#gE').value.trim().toLowerCase(),password:$('#gP').value,options:{emailRedirectTo:BASE+(S.codigoUrl?'?c='+S.codigoUrl:''),data:{nombre:$('#gN').value.trim(),consent:'true'}}});
 if(error){toast(ERR(error.message));return}
 if(!data.session){$('#app').innerHTML=`<div class="card" style="max-width:440px;margin:0 auto"><h2>Revisa tu email</h2><p>Te hemos enviado un enlace a <b>${esc($('#gE')?.value||'')}</b> para activar tu cuenta.</p><button class="btn ghost" data-auth="login">Volver</button></div>`}return}
-if(f.id==='fRec'){await S.sb.auth.resetPasswordForEmail($('#rE').value.trim(),{redirectTo:BASE});toast('Si el email está registrado, recibirás un enlace.');S.auth='login';render();return}
+if(f.id==='fRec'){await S.sb.auth.resetPasswordForEmail($('#rE').value.trim().toLowerCase(),{redirectTo:BASE});toast('Si el email está registrado, recibirás un enlace.');S.auth='login';render();return}
 if(f.id==='fNueva'){const p=$('#p1').value;if(p.length<8){toast('Mínimo 8 caracteres');return}if(p!==$('#p2').value){toast('Las contraseñas no coinciden');return}
-const{error}=await S.sb.auth.updateUser({password:p});if(error){toast(ERR(error.message));return}S.auth='login';toast('Contraseña actualizada');await arrancarSesion();return}
+const{error}=await S.sb.auth.updateUser({password:p});if(error){toast(ERR(error.message));return}S.auth='login';history.replaceState(null,'',BASE);toast('Contraseña actualizada');await arrancarSesion();return}
 if(f.id==='fPerfil'){const n=$('#pN').value.trim();if(n&&chk(await S.sb.from('perfiles').update({nombre:n}).eq('id',S.uid))){S.perfil.nombre=n;toast('Nombre guardado')}return}
 if(f.id==='fMov'){const imp=num($('#mImp').value);if(!(imp>0)){toast('Importe no válido');return}
 const t=S.editMov?S.editMov.t:S.tipo;const m={f:$('#mF').value,t,imp,cat:$('#mCat').value,cta:$('#mCta').value,desc:$('#mD').value.trim()};
@@ -630,6 +630,7 @@ if(f.id==='fAn'){const id='a'+nid();const adj=await subir($('#aAdj'),'com/'+S.co
 });
 document.addEventListener('change',async ev=>{
 const e=ev.target;
+if(e.dataset.mostrar!==undefined){e.closest('form').querySelectorAll('input[type=password],input[data-pw]').forEach(i=>{i.dataset.pw='1';i.type=e.checked?'text':'password'});return}
 if(e.id==='selCom'){S.comId=e.value;ls.set('cf_com',S.comId);S.comOk=false;render();await loadCom();render();return}
 if(e.id==='miViv'){if(chk(await S.sb.rpc('elegir_vivienda',{p_com:S.comId,p_viv:e.value}))){miCom().viv_id=e.value||null;const m=S.miembros.find(x=>x.user_id===S.uid);if(m)m.viv_id=e.value;render()}return}
 if(e.dataset.rol){if(chk(await S.sb.from('com_miembros').update({rol:e.value}).eq('com_id',S.comId).eq('user_id',e.dataset.rol))){toast('Papel actualizado');await loadCom();render()}return}
@@ -652,6 +653,7 @@ await loadCasa();render();await genRecurrentes();
 await loadComs();if(S.codigoUrl){S.mode='com';S.tab.com='nueva'}
 render();
 }
+if(/type=recovery/.test(location.hash+location.search))S.auth='nueva';
 try{
 if(!window.supabase||SUPA_URL.startsWith('__'))throw 0;
 S.sb=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,detectSessionInUrl:true}});
